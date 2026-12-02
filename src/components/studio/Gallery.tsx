@@ -95,7 +95,7 @@ export function Gallery() {
 
         {/* Desktop: Grid assimétrico editorial atravessado por frase em Bodoni */}
         <div className="hidden md:grid md:grid-cols-12 md:gap-x-8 md:gap-y-12 items-start">
-          {gallery.items.slice(0, 4).map((item) => (
+          {gallery.items.slice(0, 2).map((item) => (
             <div
               key={item.id}
               className={`${item.colSpanDesktop} ${item.offsetDesktop} relative group`}
@@ -124,7 +124,7 @@ export function Gallery() {
             </p>
           </div>
 
-          {gallery.items.slice(4).map((item) => (
+          {gallery.items.slice(2).map((item) => (
             <div
               key={item.id}
               className={`${item.colSpanDesktop} ${item.offsetDesktop} relative group`}
