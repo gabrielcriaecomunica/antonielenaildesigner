@@ -9,6 +9,12 @@ export interface ServiceItem {
   imageAlt: string;
 }
 
+export interface ComplementaryServiceItem {
+  number: string;
+  title: string;
+  description: string;
+}
+
 export interface GalleryItem {
   id: string;
   src: string;
@@ -181,14 +187,45 @@ export const STUDIO_CONTENT = {
         imageAlt: "Unhas naturais cuidadas e alinhadas com brilho suave",
       },
     ] satisfies ServiceItem[],
-    otherServicesTitle: "Também realizados no studio",
-    otherServicesList: [
-      "Design de sobrancelhas",
-      "Brow lamination",
-      "Lash lifting",
-      "Extensão de cílios",
-      "Depilação facial",
-    ],
+    otherServices: {
+      label: "TAMBÉM NO STUDIO",
+      titlePrefix: "Outros serviços no ",
+      titleItalic: "atendimento",
+      description:
+        "Além das especialidades em unhas, o studio também oferece cuidados para sobrancelhas, cílios e rosto no mesmo espaço.",
+      items: [
+        {
+          number: "01",
+          title: "Design de sobrancelhas",
+          description:
+            "Mapeamento simétrico respeitando o desenho natural do rosto.",
+        },
+        {
+          number: "02",
+          title: "Brow lamination",
+          description:
+            "Alinhamento e fixação dos fios para volume natural e definido.",
+        },
+        {
+          number: "03",
+          title: "Lash lifting",
+          description:
+            "Curvatura e alongamento visual dos cílios naturais sem manutenção.",
+        },
+        {
+          number: "04",
+          title: "Extensão de cílios",
+          description:
+            "Aplicação fio a fio e volumes leves desenhados para o seu olhar.",
+        },
+        {
+          number: "05",
+          title: "Depilação facial",
+          description:
+            "Remoção cuidadosa para pele lisa e contorno facial uniforme.",
+        },
+      ] satisfies ComplementaryServiceItem[],
+    },
   },
 
   essence: {

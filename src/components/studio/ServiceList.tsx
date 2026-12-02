@@ -160,23 +160,58 @@ export function ServiceList() {
           </div>
         </div>
 
-        {/* Outros cuidados realizados no studio */}
+        {/* Destaque para os demais serviços oferecidos no studio */}
         <RevealBlock delay={0.08}>
-          <div className="mt-14 border-t border-areia pt-8 flex flex-col gap-4 md:flex-row md:items-baseline md:justify-between">
-            <p className="editorial-label text-taupe-escuro shrink-0">
-              {services.otherServicesTitle}
-            </p>
-            <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-cacau">
-              {services.otherServicesList.map((extra, idx) => (
-                <span key={extra} className="inline-flex items-center gap-6">
-                  {idx > 0 ? (
-                    <span aria-hidden="true" className="text-taupe/60">
-                      ·
+          <div className="mt-16 border border-areia bg-porcelana p-7 md:p-12 rounded-[2px]">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end border-b border-areia pb-8 mb-8">
+              <div className="lg:col-span-6">
+                <p className="editorial-label text-taupe-escuro mb-3">
+                  {services.otherServices.label}
+                </p>
+                <h3 className="font-serif text-[1.9rem] md:text-[2.6rem] leading-[1.08] tracking-[-0.015em] text-cacau">
+                  {services.otherServices.titlePrefix}
+                  <em className="italic">
+                    {services.otherServices.titleItalic}
+                  </em>
+                </h3>
+              </div>
+              <div className="lg:col-span-5 lg:col-start-8">
+                <p className="text-base text-taupe-escuro leading-relaxed">
+                  {services.otherServices.description}
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 divide-y divide-areia md:grid-cols-2 md:divide-y-0 md:gap-x-10 lg:grid-cols-5 lg:gap-6">
+              {services.otherServices.items.map((extra) => {
+                const msg = `Olá, Antoniele. Gostaria de agendar: ${extra.title}.`;
+                return (
+                  <a
+                    key={extra.number}
+                    href={buildWhatsAppUrl(msg)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex flex-col justify-between py-5 md:py-4 md:border-t md:border-areia transition-colors duration-300 hover:border-taupe"
+                  >
+                    <div>
+                      <span className="editorial-numeral text-xl text-taupe block mb-3">
+                        {extra.number}
+                      </span>
+                      <h4 className="font-serif text-xl md:text-[1.35rem] leading-snug text-cacau mb-2">
+                        {extra.title}
+                      </h4>
+                      <p className="text-sm leading-relaxed text-taupe-escuro">
+                        {extra.description}
+                      </p>
+                    </div>
+
+                    <span className="mt-4 inline-flex items-center gap-2 editorial-label text-[10px] text-cacau opacity-75 transition-opacity duration-300 group-hover:opacity-100">
+                      <span>Agendar</span>
+                      <ArrowRightIcon className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-1" />
                     </span>
-                  ) : null}
-                  <span>{extra}</span>
-                </span>
-              ))}
+                  </a>
+                );
+              })}
             </div>
           </div>
         </RevealBlock>
