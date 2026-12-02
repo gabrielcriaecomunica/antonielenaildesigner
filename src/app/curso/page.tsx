@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { CustomCursor } from "@/components/CustomCursor";
 import { MobileFloatingCta } from "@/components/MobileFloatingCta";
 import { HeroCourse } from "@/components/course/HeroCourse";
-import { ForWhom } from "@/components/course/ForWhom";
+import { CourseProposal } from "@/components/course/CourseProposal";
 import { CourseModules } from "@/components/course/CourseModules";
+import { ForWhom } from "@/components/course/ForWhom";
 import { TeacherBio } from "@/components/course/TeacherBio";
+import { CourseFormat } from "@/components/course/CourseFormat";
 import { Pricing } from "@/components/course/Pricing";
 import { FAQ } from "@/components/course/FAQ";
-import { CourseFinalCta } from "@/components/course/CourseFinalCta";
 import { COURSE_CONTENT, SITE_CONFIG } from "@/data/content";
 
 export const metadata: Metadata = {
@@ -24,9 +24,9 @@ export const metadata: Metadata = {
     url: "/curso",
     images: [
       {
-        url: "/images/galeria-04-vermelho-classico.jpg",
-        width: 1200,
-        height: 1600,
+        url: "/images/curso-hero-antoniele.jpg",
+        width: 900,
+        height: 1200,
         alt: "Curso Manicure Perfeita — Antoniele Santos",
       },
     ],
@@ -37,7 +37,7 @@ export default function CursoPage() {
   const courseSchema = {
     "@context": "https://schema.org",
     "@type": "Course",
-    name: COURSE_CONTENT.pricing.courseName,
+    name: COURSE_CONTENT.enrollment.courseName,
     description: SITE_CONFIG.seo.courseDescription,
     url: `${SITE_CONFIG.siteUrl}/curso`,
     inLanguage: "pt-BR",
@@ -63,19 +63,19 @@ export default function CursoPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(courseSchema) }}
       />
-      <CustomCursor />
       <Header variant="dark" />
-      <main id="conteudo-principal">
+      <main id="conteudo-principal" className="pb-16 md:pb-0">
         <HeroCourse />
-        <ForWhom />
+        <CourseProposal />
         <CourseModules />
+        <ForWhom />
         <TeacherBio />
+        <CourseFormat />
         <Pricing />
         <FAQ />
-        <CourseFinalCta />
       </main>
       <Footer />
-      <MobileFloatingCta message={SITE_CONFIG.whatsappCourseMessage} />
+      <MobileFloatingCta mode="course" />
     </>
   );
 }

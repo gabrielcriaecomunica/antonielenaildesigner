@@ -1,62 +1,69 @@
 import React from "react";
+import Image from "next/image";
 import { COURSE_CONTENT } from "@/data/content";
 import { BeautyStudioScript } from "../BrandMark";
-import { EditorialImage } from "../EditorialImage";
-import { RevealBlock, RevealLines } from "../MotionPrimitives";
+import { SectionHeader } from "../SectionHeader";
+import { CTAButton } from "../CTAButton";
+import { RevealBlock, RevealImage } from "../MotionPrimitives";
 
 export function TeacherBio() {
-  const { teacher } = COURSE_CONTENT;
+  const { teacher, checkoutUrl } = COURSE_CONTENT;
 
   return (
-    <section className="bg-porcelana py-20 md:py-28">
-      <div className="mx-auto max-w-[1440px] px-5 md:px-16">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center lg:gap-10">
+    <section id="sobre" className="bg-linho section-spacing scroll-mt-20">
+      <div className="site-container">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center lg:gap-12">
           <div className="lg:col-span-5">
-            <RevealBlock>
-              <p className="editorial-label text-taupe-escuro mb-4">
-                {teacher.label}
-              </p>
-            </RevealBlock>
-            <RevealLines
-              as="h2"
-              className="display-h2 text-cacau mb-8"
-              lines={[
-                <React.Fragment key="tb1">
-                  {teacher.titlePrefix}
-                  <em className="italic">{teacher.titleItalic}</em>
-                </React.Fragment>,
-              ]}
-            />
-
-            <div className="flex flex-col gap-5">
-              {teacher.paragraphs.map((paragraph, idx) => (
-                <RevealBlock key={idx} delay={0.06 * (idx + 1)}>
-                  <p className="text-base md:text-lg leading-relaxed text-taupe-escuro">
-                    {paragraph}
-                  </p>
-                </RevealBlock>
-              ))}
-            </div>
-
-            <RevealBlock delay={0.18}>
-              <div className="mt-8 pt-6 border-t border-areia inline-block">
-                <BeautyStudioScript className="h-8 w-auto" />
+            <RevealImage className="aspect-[3/4] w-full rounded-[4px] border border-areia bg-porcelana">
+              <Image
+                src={teacher.image}
+                alt={teacher.imageAlt}
+                fill
+                sizes="(max-width: 1023px) 100vw, 40vw"
+                className="object-cover saturate-[0.9]"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 photo-grain"
+              />
+              <div className="absolute inset-x-0 bottom-0 bg-espresso/75 px-6 py-6 md:px-8 md:py-7">
+                <p className="font-serif italic text-xl md:text-2xl leading-snug text-branco">
+                  “{teacher.imageQuote}”
+                </p>
               </div>
-            </RevealBlock>
+            </RevealImage>
           </div>
 
-          <div className="lg:col-span-6 lg:col-start-7 grid grid-cols-2 gap-5 md:gap-6">
-            {teacher.showcaseImages.map((img) => (
-              <EditorialImage
-                key={img.src}
-                src={img.src}
-                alt={img.alt}
-                aspect="3/4"
-                cursorView
-                sizes="(max-width: 1023px) 46vw, 24vw"
-                caption={img.caption}
-              />
-            ))}
+          <div className="lg:col-span-6 lg:col-start-7">
+            <SectionHeader
+              eyebrow={teacher.eyebrow}
+              titlePrefix={teacher.titlePrefix}
+              titleItalic={teacher.titleItalic}
+              titleSuffix={teacher.titleSuffix}
+              supporting={teacher.supporting}
+              className="mb-8"
+            />
+
+            <RevealBlock className="flex flex-col gap-5">
+              {teacher.paragraphs.map((paragraph, idx) => (
+                <p
+                  key={idx}
+                  className="text-[17px] leading-[1.65] text-taupe-escuro"
+                >
+                  {paragraph}
+                </p>
+              ))}
+            </RevealBlock>
+
+            <RevealBlock delay={0.1}>
+              <div className="mt-8 border-t border-areia pt-6 flex flex-wrap items-center justify-between gap-6">
+                <BeautyStudioScript className="h-8 w-auto" />
+
+                <CTAButton href={checkoutUrl} external variant="primary">
+                  {teacher.cta}
+                </CTAButton>
+              </div>
+            </RevealBlock>
           </div>
         </div>
       </div>

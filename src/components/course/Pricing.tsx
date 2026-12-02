@@ -1,77 +1,75 @@
 import React from "react";
 import { COURSE_CONTENT } from "@/data/content";
-import { EditorialButton } from "../EditorialButton";
-import { RevealBlock, RevealLines } from "../MotionPrimitives";
+import { SectionHeader } from "../SectionHeader";
+import { CTAButton } from "../CTAButton";
+import { LockIcon } from "../Icons";
+import { RevealBlock } from "../MotionPrimitives";
 
 export function Pricing() {
-  const { pricing, checkoutUrl } = COURSE_CONTENT;
+  const { enrollment, checkoutUrl } = COURSE_CONTENT;
 
   return (
-    <section
-      id="investimento"
-      className="bg-linho py-20 md:py-28 scroll-mt-20"
-    >
-      <div className="mx-auto max-w-[1440px] px-5 md:px-16">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-start">
-          <div className="md:col-span-5">
-            <RevealBlock>
-              <p className="editorial-label text-taupe-escuro mb-4">
-                {pricing.label}
+    <section className="bg-espresso text-branco section-spacing">
+      <div className="site-container">
+        <SectionHeader
+          eyebrow={enrollment.eyebrow}
+          titlePrefix={enrollment.titlePrefix}
+          titleItalic={enrollment.titleItalic}
+          titleSuffix={enrollment.titleSuffix}
+          supporting={enrollment.supporting}
+          tone="dark"
+          align="center"
+          className="mb-14"
+        />
+
+        <RevealBlock>
+          <div className="mx-auto max-w-2xl editorial-card border border-areia bg-porcelana text-cacau">
+            <p className="editorial-label text-taupe-escuro mb-3">
+              {enrollment.courseName}
+            </p>
+
+            <div className="border-b border-areia pb-7">
+              <p className="font-serif text-4xl md:text-5xl leading-none text-cacau">
+                {enrollment.installmentPrice}
               </p>
-            </RevealBlock>
-            <RevealLines
-              as="h2"
-              className="display-h2 text-cacau"
-              lines={[
-                <React.Fragment key="pr1">
-                  {pricing.titlePrefix}
-                  <em className="italic">{pricing.titleItalic}</em>
-                </React.Fragment>,
-              ]}
-            />
-          </div>
+              <p className="mt-3 text-[17px] text-taupe-escuro">
+                {enrollment.cashPrice}
+              </p>
+            </div>
 
-          <div className="md:col-span-6 md:col-start-7">
-            <RevealBlock delay={0.08}>
-              <div className="border border-areia bg-porcelana p-8 md:p-12 rounded-[2px]">
-                <p className="editorial-label text-taupe-escuro mb-3">
-                  {pricing.courseName}
-                </p>
-
-                <div className="border-b border-areia pb-8">
-                  <p className="font-serif text-[2.4rem] md:text-[3.4rem] leading-none text-cacau">
-                    {pricing.installmentLabel}
-                  </p>
-                  <p className="mt-3 text-base text-taupe-escuro">
-                    {pricing.cashPriceLabel}
-                  </p>
-                </div>
-
-                <ul className="divide-y divide-areia border-b border-areia my-8">
-                  {pricing.includes.map((item, idx) => (
-                    <li
-                      key={idx}
-                      className="flex items-baseline gap-4 py-4 text-base text-cacau"
-                    >
-                      <span className="editorial-numeral text-sm text-taupe shrink-0">
-                        0{idx + 1}
-                      </span>
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <EditorialButton
-                  href={checkoutUrl}
-                  external
-                  className="w-full"
+            <ul className="divide-y divide-areia border-b border-areia my-7">
+              {enrollment.includes.map((item, idx) => (
+                <li
+                  key={idx}
+                  className="flex items-baseline gap-4 py-4 text-[17px] text-cacau"
                 >
-                  {pricing.cta}
-                </EditorialButton>
-              </div>
-            </RevealBlock>
+                  <span className="editorial-numeral text-sm text-taupe shrink-0">
+                    0{idx + 1}
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+
+            <CTAButton
+              href={checkoutUrl}
+              external
+              variant="primary"
+              className="w-full"
+            >
+              {enrollment.cta}
+            </CTAButton>
+
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-xs text-taupe-escuro">
+              <span className="inline-flex items-center gap-1.5 font-medium text-cacau">
+                <LockIcon className="h-3.5 w-3.5 text-taupe" />
+                <span>{enrollment.securityNote}</span>
+              </span>
+              <span aria-hidden="true">·</span>
+              <span>{enrollment.paymentMethods.join(" · ")}</span>
+            </div>
           </div>
-        </div>
+        </RevealBlock>
       </div>
     </section>
   );

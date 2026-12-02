@@ -1,45 +1,41 @@
 import React from "react";
 import { STUDIO_CONTENT } from "@/data/content";
-import { EditorialButton } from "../EditorialButton";
-import { RevealBlock, RevealLines } from "../MotionPrimitives";
+import { SectionHeader } from "../SectionHeader";
+import { EditorialImage } from "../EditorialImage";
+import { CTAButton } from "../CTAButton";
+import { RevealBlock } from "../MotionPrimitives";
 
 export function CourseBanner() {
-  const { courseBanner } = STUDIO_CONTENT;
+  const { courseCallout } = STUDIO_CONTENT;
 
   return (
-    <section className="bg-taupe py-20 md:py-28 text-branco">
-      <div className="mx-auto max-w-[1440px] px-5 md:px-16">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-end">
-          <div className="md:col-span-8">
-            <RevealBlock>
-              <p className="editorial-label text-porcelana/85 mb-4">
-                {courseBanner.label}
-              </p>
-            </RevealBlock>
-            <RevealLines
-              as="h2"
-              className="display-h2 text-branco"
-              lines={[
-                <React.Fragment key="cb1">
-                  {courseBanner.titlePrefix}
-                </React.Fragment>,
-                <em key="cb2" className="italic">
-                  {courseBanner.titleItalic}
-                </em>,
-              ]}
+    <section className="bg-espresso text-branco section-spacing">
+      <div className="site-container">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-5">
+            <EditorialImage
+              src={courseCallout.image}
+              alt={courseCallout.imageAlt}
+              aspect="4/5"
+              sizes="(max-width: 1023px) 100vw, 40vw"
+              className="border-branco/15"
             />
-            <RevealBlock delay={0.1}>
-              <p className="mt-5 max-w-xl text-base md:text-lg text-porcelana/90 leading-relaxed">
-                {courseBanner.description}
-              </p>
-            </RevealBlock>
           </div>
 
-          <div className="md:col-span-4 md:flex md:justify-end">
-            <RevealBlock delay={0.14}>
-              <EditorialButton href="/curso" variant="light">
-                {courseBanner.cta}
-              </EditorialButton>
+          <div className="lg:col-span-6 lg:col-start-7">
+            <SectionHeader
+              eyebrow={courseCallout.eyebrow}
+              titlePrefix={courseCallout.titlePrefix}
+              titleItalic={courseCallout.titleItalic}
+              titleSuffix={courseCallout.titleSuffix}
+              supporting={courseCallout.supporting}
+              tone="dark"
+            />
+
+            <RevealBlock className="mt-10">
+              <CTAButton href="/curso" variant="primary">
+                {courseCallout.cta}
+              </CTAButton>
             </RevealBlock>
           </div>
         </div>

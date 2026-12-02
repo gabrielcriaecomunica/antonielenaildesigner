@@ -1,17 +1,18 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { WhatsAppIcon } from "./Icons";
-import { buildWhatsAppUrl, SITE_CONFIG } from "@/data/content";
+import { ArrowRightIcon, WhatsAppIcon } from "./Icons";
+import { COURSE_CONTENT, SITE_CONFIG, buildWhatsAppUrl } from "@/data/content";
 
 interface MobileFloatingCtaProps {
-  message?: string;
+  mode: "studio" | "course";
 }
 
 /**
- * Pílula discreta no mobile que aparece apenas depois do hero.
+ * Studio (/): botão flutuante de WhatsApp no mobile após o hero.
+ * Curso (/curso): barra fixa inferior com QUERO ME INSCREVER após o hero.
  */
-export function MobileFloatingCta({ message }: MobileFloatingCtaProps) {
+export function MobileFloatingCta({ mode }: MobileFloatingCtaProps) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -27,16 +28,32 @@ export function MobileFloatingCta({ message }: MobileFloatingCtaProps) {
 
   if (!visible) return null;
 
+  if (mode === "course") {
+    return (
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-branco/15 bg-espresso px-5 py-3 md:hidden">
+        <a
+          href={COURSE_CONTENT.checkoutUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group flex h-12 w-full items-center justify-center gap-3 rounded-[2px] bg-taupe editorial-label text-branco transition-colors duration-300 hover:bg-taupe-escuro"
+        >
+          <span>QUERO ME INSCREVER</span>
+          <ArrowRightIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+        </a>
+      </div>
+    );
+  }
+
   return (
     <div className="fixed bottom-5 right-5 z-30 md:hidden">
       <a
-        href={buildWhatsAppUrl(message ?? SITE_CONFIG.whatsappStudioMessage)}
+        href={buildWhatsAppUrl(SITE_CONFIG.whatsappStudioMessage)}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-2.5 rounded-full bg-taupe px-5 py-3 editorial-label text-branco shadow-[0_1px_2px_rgba(58,46,39,0.06)] transition-colors duration-300 hover:bg-taupe-escuro"
+        className="inline-flex h-12 items-center gap-2.5 rounded-[2px] bg-taupe px-5 editorial-label text-branco transition-colors duration-300 hover:bg-taupe-escuro"
       >
         <WhatsAppIcon className="h-4 w-4" />
-        <span>Agendar</span>
+        <span>AGENDAR HORÁRIO</span>
       </a>
     </div>
   );

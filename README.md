@@ -1,32 +1,25 @@
 # Antoniele Santos Beauty Studio
 
-Site editorial de duas páginas desenvolvido em Next.js (App Router), TypeScript e Tailwind CSS para o **Antoniele Santos Beauty Studio** (`/`) e para o curso **Manicure Perfeita** (`/curso`).
+Site editorial em Next.js (App Router), TypeScript e Tailwind CSS para o **Antoniele Santos Beauty Studio** (`/`) e o curso **Manicure Perfeita** (`/curso`).
 
-## Como editar textos, links, preços e WhatsApp
+## Como editar textos, preços, WhatsApp e checkout
 
 Todo o conteúdo editável fica centralizado em um único arquivo:
 
 `src/data/content.ts`
 
-Nele você pode atualizar diretamente:
-
-- **WhatsApp**: altere `SITE_CONFIG.whatsappNumber` (somente números, com `55` + DDD, ex: `"5511999999999"`), `SITE_CONFIG.whatsappDisplay` e as mensagens padrão (`whatsappStudioMessage` e `whatsappCourseMessage`).
-- **Instagram e endereço**: edite `SITE_CONFIG.instagramHandle`, `SITE_CONFIG.instagramUrl` e `SITE_CONFIG.address`.
-- **Preços e serviços do studio**: edite `STUDIO_CONTENT.services.items` (`price`, `duration`, `description`).
-- **Depoimentos**: substitua os itens ilustrativos em `STUDIO_CONTENT.testimonials.items`.
-- **Curso Manicure Perfeita**: edite módulos (`COURSE_CONTENT.modules.items`), investimento (`COURSE_CONTENT.pricing`), link de matrícula (`COURSE_CONTENT.checkoutUrl`) e perguntas frequentes (`COURSE_CONTENT.faq.items`).
+- **WhatsApp, Instagram e endereço**: edite `SITE_CONFIG`.
+- **Serviços e valores por categoria**: edite `STUDIO_CONTENT.services.categories` (`01 Nail Design`, `02 Sobrancelhas`, `03 Cílios`, `04 Depilação Facial`). Cada categoria gera automaticamente o link de WhatsApp com mensagem pronta.
+- **Galeria e depoimentos**: edite `STUDIO_CONTENT.results` e `STUDIO_CONTENT.testimonials`.
+- **Curso Manicure Perfeita**: edite `COURSE_CONTENT.checkoutUrl` (link único de checkout), `COURSE_CONTENT.modules`, `COURSE_CONTENT.enrollment` (valor/parcelamento) e `COURSE_CONTENT.faq`.
 
 ## Como trocar as fotos
 
-Todas as imagens do projeto estão em `public/images/`, nomeadas conforme a cena e a proporção esperada (`3:4` ou `4:5`).
+As imagens estão em `public/images/`, nomeadas pelo conteúdo esperado (ex.: `servico-sobrancelhas.jpg`, `servico-cilios-lash-lifting.jpg`, `sobre-antoniele-studio.jpg`, `curso-hero-antoniele.jpg`). Basta substituir o arquivo mantendo o mesmo nome e proporção (`4:5` ou `3:4`).
 
-Para substituir uma imagem placeholder por uma foto real:
+O logotipo oficial e suas variações (`logo-full-white.png`, `logo-full-cacau.png`, `monogram-as-*`, `script-beauty-studio-taupe.png`) ficam em `public/brand/`.
 
-1. Salve a foto final em `.jpg` (ou `.webp`) mantendo exatamente o mesmo nome do arquivo dentro de `public/images/` (por exemplo, `hero-alongamento-nude.jpg`).
-2. Prefira fotos em luz natural lateral, fundo neutro (linho, mármore claro, tecido cru) e proporção vertical (`3:4` para destaques e retratos, `4:5` para serviços, galeria e módulos).
-3. Não é preciso ajustar contraste ou grão manualmente nas fotos — o componente `EditorialImage` já aplica tratamento sutil de grão (3%) e saturação equilibrada.
-
-## Desenvolvimento e build
+## Desenvolvimento
 
 ```bash
 npm install

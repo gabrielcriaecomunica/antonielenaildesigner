@@ -111,6 +111,25 @@ export function PlusMinusIcon({
   );
 }
 
+export function StarIcon({ className = "w-4 h-4" }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden="true"
+    >
+      <path
+        d="M8 1.5L9.8 5.6L14.2 6.1L10.9 9.1L11.8 13.5L8 11.2L4.2 13.5L5.1 9.1L1.8 6.1L6.2 5.6L8 1.5Z"
+        stroke="currentColor"
+        strokeWidth="1"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 export function WhatsAppIcon({ className = "w-4 h-4" }: IconProps) {
   return (
     <svg
@@ -132,6 +151,33 @@ export function WhatsAppIcon({ className = "w-4 h-4" }: IconProps) {
         strokeWidth="1"
         strokeLinecap="round"
         strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function LockIcon({ className = "w-3.5 h-3.5" }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden="true"
+    >
+      <rect
+        x="3"
+        y="7"
+        width="10"
+        height="7"
+        rx="1"
+        stroke="currentColor"
+        strokeWidth="1"
+      />
+      <path
+        d="M5 7V5C5 3.34 6.34 2 8 2C9.66 2 11 3.34 11 5V7"
+        stroke="currentColor"
+        strokeWidth="1"
       />
     </svg>
   );

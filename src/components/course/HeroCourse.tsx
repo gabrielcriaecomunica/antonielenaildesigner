@@ -1,82 +1,59 @@
 import React from "react";
-import Link from "next/link";
+import Image from "next/image";
 import { COURSE_CONTENT } from "@/data/content";
-import { EditorialButton } from "../EditorialButton";
-import { EditorialImage } from "../EditorialImage";
-import { RevealBlock, RevealLines } from "../MotionPrimitives";
+import { CTAButton } from "../CTAButton";
+import { RevealBlock } from "../MotionPrimitives";
 
 export function HeroCourse() {
-  const { hero } = COURSE_CONTENT;
+  const { hero, checkoutUrl } = COURSE_CONTENT;
 
   return (
-    <section className="relative bg-espresso text-branco pt-28 pb-16 md:pt-32 md:pb-24">
-      <div className="mx-auto max-w-[1440px] px-5 md:px-16">
+    <section className="bg-espresso text-branco pt-28 pb-16 md:pt-36 md:pb-24">
+      <div className="site-container">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-6">
             <RevealBlock immediate>
-              <p className="editorial-label text-areia mb-5">{hero.label}</p>
-            </RevealBlock>
+              <p className="editorial-label text-areia mb-5">{hero.eyebrow}</p>
 
-            <RevealLines
-              as="h1"
-              immediate
-              className="display-h1 text-branco"
-              lines={[
-                <React.Fragment key="hc1">{hero.titleBefore}</React.Fragment>,
-                <em key="hc2" className="italic">
-                  {hero.titleItalic}
-                </em>,
-              ]}
-            />
+              <h1 className="display-h1 text-branco">
+                {hero.titlePrefix}
+                <em className="italic">{hero.titleItalic}</em>
+              </h1>
 
-            <RevealBlock immediate delay={0.12}>
-              <p className="mt-7 max-w-lg text-base md:text-lg leading-relaxed text-areia">
-                {hero.subtitle}
+              <p className="mt-6 max-w-xl text-[17px] leading-[1.65] text-areia">
+                {hero.supporting}
               </p>
-            </RevealBlock>
 
-            <RevealBlock immediate delay={0.18}>
-              <div className="mt-9 flex flex-wrap items-center gap-7">
-                <EditorialButton href="#investimento" variant="taupe">
-                  {hero.cta}
-                </EditorialButton>
+              <div className="mt-9 flex flex-wrap items-center gap-4">
+                <CTAButton href={checkoutUrl} external variant="primary">
+                  {hero.primaryCta}
+                </CTAButton>
 
-                <Link
-                  href="#modulos"
-                  className="link-underline link-underline-resting py-2 editorial-label text-branco"
-                >
+                <CTAButton href="#conteudo" variant="secondary-light">
                   {hero.secondaryCta}
-                </Link>
+                </CTAButton>
               </div>
-            </RevealBlock>
-
-            <RevealBlock immediate delay={0.24}>
-              <dl className="mt-12 grid grid-cols-2 gap-6 border-t border-branco/15 pt-7 sm:grid-cols-4">
-                {hero.stats.map((stat) => (
-                  <div key={stat.label}>
-                    <dt className="editorial-label text-[10px] text-areia/75">
-                      {stat.label}
-                    </dt>
-                    <dd className="mt-1.5 text-sm text-branco leading-snug">
-                      {stat.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
             </RevealBlock>
           </div>
 
+          {/* Foto da Antoniele à direita sobre arco em taupe */}
           <div className="lg:col-span-5 lg:col-start-8">
-            <EditorialImage
-              src={hero.image}
-              alt={hero.imageAlt}
-              aspect="3/4"
-              priority
-              cursorView
-              sizes="(max-width: 1023px) 100vw, 42vw"
-              caption={hero.imageCaption}
-              className="[&_figcaption]:text-areia/80"
-            />
+            <div className="mx-auto max-w-[440px] rounded-t-[999px] bg-taupe p-4 pb-0">
+              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-t-[999px] bg-linho">
+                <Image
+                  src={hero.image}
+                  alt={hero.imageAlt}
+                  fill
+                  priority
+                  sizes="(max-width: 1023px) 92vw, 420px"
+                  className="object-cover saturate-[0.9]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 photo-grain"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </div>

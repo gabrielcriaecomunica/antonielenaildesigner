@@ -11,7 +11,6 @@
   --branco: #FFFFFF;
 
   --ease-editorial: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --shadow-hairline: 0 1px 2px rgba(58, 46, 39, 0.06);
 }
 
 @theme inline {
@@ -40,13 +39,12 @@ body {
   background-color: var(--porcelana);
   color: var(--cacau);
   font-family: var(--font-hanken), "Hanken Grotesk", system-ui, sans-serif;
-  font-size: 1rem;
-  line-height: 1.6;
+  font-size: 1.0625rem;
+  line-height: 1.65;
   font-weight: 400;
   overflow-x: clip;
 }
 
-/* Accessible & refined focus outline */
 :focus-visible {
   outline: 1px solid var(--taupe);
   outline-offset: 4px;
@@ -57,37 +55,36 @@ body {
   color: var(--branco);
 }
 
-/* Editorial typography helpers */
+/* Escala tipográfica fixa e consistente */
 .display-h1 {
   font-family: var(--font-bodoni), "Bodoni Moda", Georgia, serif;
   font-weight: 400;
-  font-size: clamp(2.75rem, 6.2vw, 7rem);
-  line-height: 0.95;
+  font-size: clamp(2.625rem, 6vw, 5.5rem);
+  line-height: 0.98;
   letter-spacing: -0.02em;
 }
 
 .display-h2 {
   font-family: var(--font-bodoni), "Bodoni Moda", Georgia, serif;
   font-weight: 400;
-  font-size: clamp(2rem, 3.8vw, 4rem);
-  line-height: 1.04;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 1.08;
   letter-spacing: -0.02em;
 }
 
-.display-quote {
+.display-h3 {
   font-family: var(--font-bodoni), "Bodoni Moda", Georgia, serif;
   font-weight: 400;
-  font-size: clamp(1.85rem, 3.1vw, 3rem);
-  line-height: 1.22;
-  letter-spacing: -0.015em;
+  font-size: 1.5rem;
+  line-height: 1.25;
 }
 
 .editorial-label {
   font-family: var(--font-hanken), "Hanken Grotesk", system-ui, sans-serif;
   font-size: 0.75rem;
-  font-weight: 400;
+  font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   line-height: 1.4;
 }
 
@@ -98,7 +95,37 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Hairline animated link underline */
+/* Container & espaçamento padrão */
+.site-container {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+@media (min-width: 768px) {
+  .site-container {
+    padding-inline: 48px;
+  }
+}
+
+.section-spacing {
+  padding-block: 96px;
+}
+
+@media (min-width: 768px) {
+  .section-spacing {
+    padding-block: 140px;
+  }
+}
+
+/* Padrão único de card */
+.editorial-card {
+  border-radius: 4px;
+  padding: 32px;
+}
+
+/* Sublinhado de links */
 .link-underline {
   position: relative;
   display: inline-flex;
@@ -116,40 +143,22 @@ body {
   background-color: currentColor;
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform 320ms var(--ease-editorial);
+  transition: transform 300ms var(--ease-editorial);
 }
 
 .link-underline:hover::after,
-.link-underline:focus-visible::after {
+.link-underline:focus-visible::after,
+.link-underline-active::after {
   transform: scaleX(1);
 }
 
-.link-underline-resting::after {
-  transform: scaleX(1);
-  opacity: 0.45;
-  transition: transform 320ms var(--ease-editorial), opacity 320ms var(--ease-editorial);
-}
-
-.link-underline-resting:hover::after,
-.link-underline-resting:focus-visible::after {
-  opacity: 1;
-}
-
-/* Custom cursor hiding default cursor on fine pointer devices only when active */
-@media (hover: hover) and (pointer: fine) {
-  .has-custom-cursor * {
-    cursor: none !important;
-  }
-}
-
-/* Subtle 3% grain texture overlay for editorial photos */
+/* Tratamento fotográfico leve (grão sutil 3%) */
 .photo-grain {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
   opacity: 0.03;
   mix-blend-mode: multiply;
 }
 
-/* Native snap carousel scrollbar hide */
 .no-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -159,7 +168,6 @@ body {
   display: none;
 }
 
-/* Respect reduced motion globally */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

@@ -1,37 +1,29 @@
 "use client";
 
 import React, { useState } from "react";
-import { COURSE_CONTENT } from "@/data/content";
-import { PlusMinusIcon } from "../Icons";
-import { RevealBlock, RevealLines } from "../MotionPrimitives";
+import { COURSE_CONTENT, buildWhatsAppUrl } from "@/data/content";
+import { SectionHeader } from "../SectionHeader";
+import { ArrowRightIcon, PlusMinusIcon } from "../Icons";
 
 export function FAQ() {
   const { faq } = COURSE_CONTENT;
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="bg-porcelana py-20 md:py-28">
-      <div className="mx-auto max-w-[1440px] px-5 md:px-16">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
-          <div className="md:col-span-4">
-            <RevealBlock>
-              <p className="editorial-label text-taupe-escuro mb-4">
-                {faq.label}
-              </p>
-            </RevealBlock>
-            <RevealLines
-              as="h2"
-              className="display-h2 text-cacau"
-              lines={[
-                <React.Fragment key="fq1">
-                  {faq.titlePrefix}
-                  <em className="italic">{faq.titleItalic}</em>
-                </React.Fragment>,
-              ]}
+    <section id="duvidas" className="bg-porcelana section-spacing scroll-mt-20">
+      <div className="site-container">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <SectionHeader
+              eyebrow={faq.eyebrow}
+              titlePrefix={faq.titlePrefix}
+              titleItalic={faq.titleItalic}
+              titleSuffix={faq.titleSuffix}
+              supporting={faq.supporting}
             />
           </div>
 
-          <div className="md:col-span-7 md:col-start-6 border-b border-areia">
+          <div className="lg:col-span-7 border-b border-areia">
             {faq.items.map((item, idx) => {
               const isOpen = openIndex === idx;
               const panelId = `faq-panel-${idx}`;
@@ -57,13 +49,8 @@ export function FAQ() {
                   </button>
 
                   {isOpen ? (
-                    <div
-                      id={panelId}
-                      role="region"
-                      aria-labelledby={btnId}
-                      className="pb-6"
-                    >
-                      <p className="max-w-2xl text-base leading-relaxed text-taupe-escuro">
+                    <div id={panelId} role="region" aria-labelledby={btnId} className="pb-6">
+                      <p className="text-[17px] leading-[1.65] text-taupe-escuro">
                         {item.answer}
                       </p>
                     </div>
@@ -71,6 +58,18 @@ export function FAQ() {
                 </div>
               );
             })}
+
+            <div className="border-t border-areia pt-8 mt-4">
+              <a
+                href={buildWhatsAppUrl(faq.whatsappMessage)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-underline link-underline-active inline-flex items-center gap-3 text-[17px] text-cacau py-1"
+              >
+                <span>{faq.whatsappPrompt}</span>
+                <ArrowRightIcon className="h-4 w-4" />
+              </a>
+            </div>
           </div>
         </div>
       </div>

@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { CustomCursor } from "@/components/CustomCursor";
 import { MobileFloatingCta } from "@/components/MobileFloatingCta";
 import { HeroStudio } from "@/components/studio/HeroStudio";
 import { ServiceList } from "@/components/studio/ServiceList";
-import { WhyAntoniele } from "@/components/studio/WhyAntoniele";
 import { Gallery } from "@/components/studio/Gallery";
+import { AboutStudio } from "@/components/studio/AboutStudio";
+import { ProcessSection } from "@/components/studio/ProcessSection";
 import { Testimonials } from "@/components/studio/Testimonials";
 import { CourseBanner } from "@/components/studio/CourseBanner";
 import { ContactSection } from "@/components/studio/ContactSection";
@@ -43,14 +43,16 @@ export default function StudioPage() {
       postalCode: SITE_CONFIG.address.zip,
       addressCountry: "BR",
     },
-    makesOffer: STUDIO_CONTENT.services.items.map((service) => ({
-      "@type": "Offer",
-      itemOffered: {
-        "@type": "Service",
-        name: service.title,
-        description: service.description,
-      },
-    })),
+    makesOffer: STUDIO_CONTENT.services.categories.flatMap((cat) =>
+      cat.procedures.map((proc) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: `${cat.name} — ${proc.name}`,
+          description: proc.description,
+        },
+      }))
+    ),
   };
 
   return (
@@ -59,19 +61,19 @@ export default function StudioPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(beautySalonSchema) }}
       />
-      <CustomCursor />
       <Header variant="light" />
       <main id="conteudo-principal">
         <HeroStudio />
         <ServiceList />
-        <WhyAntoniele />
         <Gallery />
+        <AboutStudio />
+        <ProcessSection />
         <Testimonials />
         <CourseBanner />
         <ContactSection />
       </main>
       <Footer />
-      <MobileFloatingCta message={SITE_CONFIG.whatsappStudioMessage} />
+      <MobileFloatingCta mode="studio" />
     </>
   );
 }

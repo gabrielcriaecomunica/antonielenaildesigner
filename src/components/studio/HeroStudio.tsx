@@ -1,89 +1,81 @@
 import React from "react";
-import Link from "next/link";
 import { STUDIO_CONTENT, buildWhatsAppUrl } from "@/data/content";
-import { EditorialButton } from "../EditorialButton";
+import { CTAButton } from "../CTAButton";
 import { EditorialImage } from "../EditorialImage";
-import { RevealBlock, RevealLines } from "../MotionPrimitives";
+import { RevealBlock } from "../MotionPrimitives";
 
 export function HeroStudio() {
   const { hero } = STUDIO_CONTENT;
 
   return (
-    <section className="relative bg-porcelana pt-28 pb-16 md:pt-32 md:pb-24">
-      <div className="mx-auto max-w-[1440px] px-5 md:px-16">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12">
-          {/* Coluna editorial esquerda */}
-          <div className="lg:col-span-6">
+    <section className="bg-porcelana pt-28 pb-16 md:pt-36 md:pb-24">
+      <div className="site-container">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Esquerda: 5 colunas */}
+          <div className="lg:col-span-5">
             <RevealBlock immediate>
               <p className="editorial-label text-taupe-escuro mb-5">
-                {hero.label}
+                {hero.eyebrow}
               </p>
-            </RevealBlock>
 
-            <RevealLines
-              as="h1"
-              immediate
-              className="display-h1 text-cacau"
-              lines={[
-                <React.Fragment key="l1">{hero.titleBefore}</React.Fragment>,
-                <React.Fragment key="l2">
-                  <em className="italic">{hero.titleItalic}</em>
-                  {hero.titleAfter}
-                </React.Fragment>,
-              ]}
-            />
+              <h1 className="display-h1 text-cacau">
+                {hero.titlePrefix}
+                <em className="italic">{hero.titleItalic}</em>
+                {hero.titleSuffix}
+              </h1>
 
-            <RevealBlock immediate delay={0.12}>
-              <p className="mt-7 max-w-lg text-base md:text-lg leading-relaxed text-taupe-escuro">
-                {hero.subtitle}
+              <p className="mt-6 text-[17px] leading-[1.65] text-taupe-escuro">
+                {hero.supporting}
               </p>
-            </RevealBlock>
 
-            <RevealBlock immediate delay={0.18}>
-              <div className="mt-9 flex flex-wrap items-center gap-7">
-                <EditorialButton href={buildWhatsAppUrl()} external>
+              <div className="mt-9 flex flex-wrap items-center gap-4">
+                <CTAButton href={buildWhatsAppUrl()} external variant="primary">
                   {hero.primaryCta}
-                </EditorialButton>
+                </CTAButton>
 
-                <Link
-                  href="#servicos"
-                  className="link-underline link-underline-resting py-2 editorial-label text-cacau"
-                >
+                <CTAButton href="#servicos" variant="secondary">
                   {hero.secondaryCta}
-                </Link>
+                </CTAButton>
               </div>
-            </RevealBlock>
-
-            {/* Barra de atributos essenciais */}
-            <RevealBlock immediate delay={0.24}>
-              <dl className="mt-12 grid grid-cols-1 gap-5 border-t border-areia pt-7 sm:grid-cols-3 sm:gap-6">
-                {hero.highlights.map((item) => (
-                  <div key={item.label}>
-                    <dt className="editorial-label text-[10px] text-taupe-escuro">
-                      {item.label}
-                    </dt>
-                    <dd className="mt-1.5 text-sm text-cacau leading-snug">
-                      {item.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
             </RevealBlock>
           </div>
 
-          {/* Foto vertical direita em proporção equilibrada */}
-          <div className="lg:col-span-5 lg:col-start-8">
+          {/* Direita: 6 colunas (col 7 a 12) */}
+          <div className="lg:col-span-6 lg:col-start-7">
             <EditorialImage
               src={hero.image}
               alt={hero.imageAlt}
               aspect="3/4"
               priority
-              cursorView
-              sizes="(max-width: 1023px) 100vw, 42vw"
-              caption={hero.imageCaption}
+              sizes="(max-width: 1023px) 100vw, 48vw"
             />
           </div>
         </div>
+
+        {/* Faixa fina abaixo do hero com 3 itens separados por linhas verticais */}
+        <RevealBlock immediate delay={0.12}>
+          <div className="mt-14 border-t border-b border-areia py-6">
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-0 md:divide-x md:divide-areia">
+              {hero.highlights.map((item, idx) => (
+                <div
+                  key={item.number}
+                  className={`flex items-baseline gap-4 ${
+                    idx === 0
+                      ? "md:pr-8"
+                      : idx === 1
+                      ? "md:px-8"
+                      : "md:pl-8"
+                  }`}
+                >
+                  <span className="editorial-numeral text-xl text-taupe shrink-0">
+                    {item.number}
+                  </span>
+                  <span className="text-[17px] text-cacau">{item.text}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </RevealBlock>
       </div>
     </section>
   );
