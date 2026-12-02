@@ -1,11 +1,10 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import { STUDIO_CONTENT } from "@/data/content";
+import { STUDIO_CONTENT, SITE_CONFIG } from "@/data/content";
 import { EditorialImage } from "../EditorialImage";
 import { RevealBlock, RevealLines } from "../MotionPrimitives";
 import { ArrowRightIcon } from "../Icons";
-import { SITE_CONFIG } from "@/data/content";
 
 export function Gallery() {
   const { gallery } = STUDIO_CONTENT;
@@ -29,10 +28,10 @@ export function Gallery() {
   return (
     <section
       id="galeria"
-      className="bg-linho py-24 md:py-44 scroll-mt-20 overflow-x-clip"
+      className="bg-linho py-20 md:py-28 scroll-mt-20 overflow-x-clip"
     >
       <div className="mx-auto max-w-[1440px] px-5 md:px-16">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between mb-12 md:mb-20">
+        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between mb-12 md:mb-16">
           <div>
             <RevealBlock>
               <p className="editorial-label text-taupe-escuro mb-4">
@@ -44,11 +43,11 @@ export function Gallery() {
               className="display-h2 text-cacau max-w-2xl"
               lines={[
                 <React.Fragment key="g1">
-                  {gallery.statementPrefix}
-                  <em className="italic">{gallery.statementItalic}</em>
+                  {gallery.titlePrefix}
+                  <em className="italic">{gallery.titleItalic}</em>
                 </React.Fragment>,
                 <React.Fragment key="g2">
-                  {gallery.statementSuffix}
+                  {gallery.titleSuffix}
                 </React.Fragment>,
               ]}
             />
@@ -78,10 +77,7 @@ export function Gallery() {
           className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 md:hidden"
         >
           {gallery.items.map((item) => (
-            <div
-              key={item.id}
-              className="w-[80vw] shrink-0 snap-center"
-            >
+            <div key={item.id} className="w-[80vw] shrink-0 snap-center">
               <EditorialImage
                 src={item.src}
                 alt={item.alt}
@@ -93,52 +89,20 @@ export function Gallery() {
           ))}
         </div>
 
-        {/* Desktop: Grid assimétrico editorial atravessado por frase em Bodoni */}
-        <div className="hidden md:grid md:grid-cols-12 md:gap-x-8 md:gap-y-12 items-start">
-          {gallery.items.slice(0, 2).map((item) => (
-            <div
-              key={item.id}
-              className={`${item.colSpanDesktop} ${item.offsetDesktop} relative group`}
-            >
+        {/* Desktop: Grid equilibrado de 3 colunas sem vazios excessivos */}
+        <div className="hidden md:grid md:grid-cols-3 md:gap-8">
+          {gallery.items.map((item) => (
+            <div key={item.id} className="group">
               <EditorialImage
                 src={item.src}
                 alt={item.alt}
                 aspect={item.aspect}
-                sizes="(max-width: 1280px) 42vw, 34vw"
+                sizes="(max-width: 1280px) 30vw, 400px"
                 cursorView
               />
-              <div className="pointer-events-none mt-3 flex items-baseline justify-between opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+              <div className="mt-3 flex items-baseline justify-between gap-3 border-b border-areia/70 pb-3">
                 <span className="text-sm text-cacau">{item.caption}</span>
-                <span className="editorial-label text-taupe-escuro">
-                  {item.service}
-                </span>
-              </div>
-            </div>
-          ))}
-
-          {/* Frase grande em Bodoni atravessando o grid */}
-          <div className="col-span-10 col-start-2 my-14 border-y border-areia py-12">
-            <p className="font-serif text-[2.4rem] lg:text-[3.3rem] leading-[1.12] tracking-[-0.015em] text-cacau">
-              Cada mão pede uma <em className="italic">proporção</em>, nunca uma
-              fórmula pronta.
-            </p>
-          </div>
-
-          {gallery.items.slice(2).map((item) => (
-            <div
-              key={item.id}
-              className={`${item.colSpanDesktop} ${item.offsetDesktop} relative group`}
-            >
-              <EditorialImage
-                src={item.src}
-                alt={item.alt}
-                aspect={item.aspect}
-                sizes="(max-width: 1280px) 36vw, 28vw"
-                cursorView
-              />
-              <div className="pointer-events-none mt-3 flex items-baseline justify-between opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                <span className="text-sm text-cacau">{item.caption}</span>
-                <span className="editorial-label text-taupe-escuro">
+                <span className="editorial-label text-[10px] text-taupe-escuro shrink-0">
                   {item.service}
                 </span>
               </div>

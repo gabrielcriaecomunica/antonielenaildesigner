@@ -10,9 +10,9 @@ export function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="bg-linho py-24 md:py-44">
+    <section className="bg-porcelana py-20 md:py-28">
       <div className="mx-auto max-w-[1440px] px-5 md:px-16">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           <div className="md:col-span-4">
             <RevealBlock>
               <p className="editorial-label text-taupe-escuro mb-4">
@@ -45,7 +45,7 @@ export function FAQ() {
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setOpenIndex(isOpen ? null : idx)}
-                    className="flex w-full items-center justify-between gap-6 py-7 text-left transition-colors duration-300 hover:text-taupe-escuro"
+                    className="flex w-full items-center justify-between gap-6 py-6 text-left transition-colors duration-300 hover:text-taupe-escuro"
                   >
                     <span className="font-serif text-xl md:text-2xl text-cacau leading-snug">
                       {item.question}
@@ -61,7 +61,7 @@ export function FAQ() {
                       id={panelId}
                       role="region"
                       aria-labelledby={btnId}
-                      className="pb-7"
+                      className="pb-6"
                     >
                       <p className="max-w-2xl text-base leading-relaxed text-taupe-escuro">
                         {item.answer}

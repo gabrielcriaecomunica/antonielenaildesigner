@@ -7,7 +7,6 @@ import { HeroCourse } from "@/components/course/HeroCourse";
 import { ForWhom } from "@/components/course/ForWhom";
 import { CourseModules } from "@/components/course/CourseModules";
 import { TeacherBio } from "@/components/course/TeacherBio";
-import { BeforeAfterSlider } from "@/components/course/BeforeAfterSlider";
 import { Pricing } from "@/components/course/Pricing";
 import { FAQ } from "@/components/course/FAQ";
 import { CourseFinalCta } from "@/components/course/CourseFinalCta";
@@ -20,14 +19,14 @@ export const metadata: Metadata = {
     canonical: "/curso",
   },
   openGraph: {
-    title: SITE_CONFIG.seo.courseTitle,
+    title: `${SITE_CONFIG.seo.courseTitle} · ${SITE_CONFIG.brandName}`,
     description: SITE_CONFIG.seo.courseDescription,
     url: "/curso",
     images: [
       {
-        url: "/images/curso-hero-antoniele.jpg",
-        width: 900,
-        height: 1200,
+        url: "/images/galeria-04-vermelho-classico.jpg",
+        width: 1200,
+        height: 1600,
         alt: "Curso Manicure Perfeita — Antoniele Santos",
       },
     ],
@@ -71,7 +70,6 @@ export default function CursoPage() {
         <ForWhom />
         <CourseModules />
         <TeacherBio />
-        <BeforeAfterSlider />
         <Pricing />
         <FAQ />
         <CourseFinalCta />

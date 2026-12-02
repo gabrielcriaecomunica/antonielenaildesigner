@@ -1,42 +1,44 @@
 import React from "react";
 import { STUDIO_CONTENT } from "@/data/content";
-import { RevealBlock, RevealLines } from "../MotionPrimitives";
+import { BeautyStudioScript } from "../BrandMark";
+import { RevealBlock } from "../MotionPrimitives";
 
 export function WhyAntoniele() {
-  const { pillars } = STUDIO_CONTENT;
+  const { essence } = STUDIO_CONTENT;
 
   return (
-    <section className="bg-porcelana py-24 md:py-44">
+    <section className="bg-porcelana py-20 md:py-28">
       <div className="mx-auto max-w-[1440px] px-5 md:px-16">
-        <div className="mb-16 md:mb-24">
-          <RevealBlock>
-            <p className="editorial-label text-taupe-escuro mb-4">
-              {pillars.label}
-            </p>
-          </RevealBlock>
-          <RevealLines
-            as="h2"
-            className="display-h2 text-cacau max-w-xl"
-            lines={[
-              <React.Fragment key="p1">
-                {pillars.titlePrefix}
-                <em className="italic">{pillars.titleItalic}</em>
-              </React.Fragment>,
-            ]}
-          />
+        {/* Manifesto + assinatura oficial */}
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 pb-16 border-b border-areia">
+          <div className="lg:col-span-3">
+            <RevealBlock>
+              <p className="editorial-label text-taupe-escuro">
+                {essence.label}
+              </p>
+              <div className="mt-6">
+                <BeautyStudioScript className="h-8 w-auto" />
+              </div>
+            </RevealBlock>
+          </div>
+
+          <div className="lg:col-span-8 lg:col-start-5">
+            <RevealBlock delay={0.08}>
+              <blockquote className="font-serif text-[1.55rem] md:text-[2.25rem] leading-[1.3] tracking-[-0.01em] text-cacau">
+                {essence.manifesto}
+              </blockquote>
+            </RevealBlock>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-3 md:gap-12">
-          {pillars.items.map((item, idx) => (
-            <RevealBlock
-              key={item.number}
-              delay={idx * 0.06}
-              className="border-t border-areia pt-8"
-            >
-              <span className="editorial-numeral block text-3xl text-taupe mb-6">
+        {/* Três pilares em colunas equilibradas */}
+        <div className="grid grid-cols-1 gap-10 pt-14 md:grid-cols-3 md:gap-12">
+          {essence.pillars.map((item, idx) => (
+            <RevealBlock key={item.number} delay={idx * 0.06}>
+              <span className="editorial-numeral block text-3xl text-taupe mb-4">
                 {item.number}
               </span>
-              <h3 className="font-serif text-2xl leading-snug text-cacau mb-4">
+              <h3 className="font-serif text-2xl leading-snug text-cacau mb-3">
                 {item.title}
               </h3>
               <p className="text-base leading-relaxed text-taupe-escuro">

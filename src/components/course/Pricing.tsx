@@ -9,10 +9,10 @@ export function Pricing() {
   return (
     <section
       id="investimento"
-      className="bg-porcelana py-24 md:py-44 scroll-mt-20"
+      className="bg-linho py-20 md:py-28 scroll-mt-20"
     >
       <div className="mx-auto max-w-[1440px] px-5 md:px-16">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-12 md:items-start">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-start">
           <div className="md:col-span-5">
             <RevealBlock>
               <p className="editorial-label text-taupe-escuro mb-4">
@@ -33,13 +33,13 @@ export function Pricing() {
 
           <div className="md:col-span-6 md:col-start-7">
             <RevealBlock delay={0.08}>
-              <div className="border border-areia bg-linho p-8 md:p-12 rounded-[2px]">
+              <div className="border border-areia bg-porcelana p-8 md:p-12 rounded-[2px]">
                 <p className="editorial-label text-taupe-escuro mb-3">
                   {pricing.courseName}
                 </p>
 
                 <div className="border-b border-areia pb-8">
-                  <p className="font-serif text-[2.5rem] md:text-[3.5rem] leading-none text-cacau">
+                  <p className="font-serif text-[2.4rem] md:text-[3.4rem] leading-none text-cacau">
                     {pricing.installmentLabel}
                   </p>
                   <p className="mt-3 text-base text-taupe-escuro">

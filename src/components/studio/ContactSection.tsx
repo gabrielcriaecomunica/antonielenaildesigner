@@ -11,10 +11,10 @@ export function ContactSection() {
   return (
     <section
       id="contato"
-      className="bg-porcelana py-24 md:py-44 scroll-mt-20"
+      className="bg-porcelana py-20 md:py-28 scroll-mt-20"
     >
       <div className="mx-auto max-w-[1440px] px-5 md:px-16">
-        <div className="grid grid-cols-1 gap-14 md:grid-cols-12 md:items-start">
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-12 md:items-start">
           <div className="md:col-span-6">
             <RevealBlock>
               <p className="editorial-label text-taupe-escuro mb-4">
@@ -38,7 +38,7 @@ export function ContactSection() {
             </RevealBlock>
 
             <RevealBlock delay={0.14}>
-              <div className="mt-10">
+              <div className="mt-9">
                 <EditorialButton
                   href={buildWhatsAppUrl()}
                   external
@@ -50,7 +50,6 @@ export function ContactSection() {
             </RevealBlock>
           </div>
 
-          {/* Ficha de endereço + mapa estilizado minimalista em tons neutros */}
           <div className="md:col-span-5 md:col-start-8">
             <RevealBlock delay={0.1}>
               <div className="border border-areia bg-linho p-8 md:p-10 rounded-[2px]">
@@ -75,50 +74,24 @@ export function ContactSection() {
                   </p>
                 </div>
 
-                {/* Planta baixa / mapa editorial abstrato em traço 1px */}
-                <div className="pt-6">
-                  <div
-                    aria-hidden="true"
-                    className="relative mb-5 h-36 w-full overflow-hidden border border-areia bg-porcelana rounded-[2px]"
-                  >
-                    <svg
-                      viewBox="0 0 400 144"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                      className="h-full w-full"
-                    >
-                      <path
-                        d="M0 44H400M0 98H400M92 0V144M236 0V144M334 0V144"
-                        stroke="#D9CBBE"
-                        strokeWidth="1"
-                      />
-                      <path
-                        d="M92 44L236 98"
-                        stroke="#EDE5DD"
-                        strokeWidth="1"
-                      />
-                      <circle
-                        cx="236"
-                        cy="44"
-                        r="14"
-                        stroke="#937A69"
-                        strokeWidth="1"
-                      />
-                      <circle cx="236" cy="44" r="3.5" fill="#937A69" />
-                    </svg>
-                    <span className="absolute bottom-3 left-3 editorial-label text-[10px] text-taupe-escuro bg-porcelana px-2 py-0.5 border border-areia">
-                      {address.neighborhood}
-                    </span>
-                  </div>
-
+                <div className="pt-6 flex flex-wrap items-center justify-between gap-4">
                   <a
                     href={address.mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="link-underline link-underline-resting inline-flex items-center gap-3 editorial-label text-cacau py-1"
                   >
-                    <span>Abrir localização no mapa</span>
+                    <span>Ver no mapa</span>
                     <ArrowRightIcon className="h-3.5 w-3.5" />
+                  </a>
+
+                  <a
+                    href={SITE_CONFIG.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link-underline link-underline-resting inline-flex items-center gap-2 editorial-label text-taupe-escuro py-1"
+                  >
+                    <span>{SITE_CONFIG.instagramHandle}</span>
                   </a>
                 </div>
               </div>

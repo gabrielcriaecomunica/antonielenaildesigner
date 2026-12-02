@@ -7,12 +7,12 @@ export function CourseBanner() {
   const { courseBanner } = STUDIO_CONTENT;
 
   return (
-    <section className="bg-taupe py-24 md:py-36 text-branco">
+    <section className="bg-taupe py-20 md:py-28 text-branco">
       <div className="mx-auto max-w-[1440px] px-5 md:px-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12 md:items-end">
           <div className="md:col-span-8">
             <RevealBlock>
-              <p className="editorial-label text-porcelana/85 mb-5">
+              <p className="editorial-label text-porcelana/85 mb-4">
                 {courseBanner.label}
               </p>
             </RevealBlock>
@@ -29,7 +29,7 @@ export function CourseBanner() {
               ]}
             />
             <RevealBlock delay={0.1}>
-              <p className="mt-6 max-w-xl text-base md:text-lg text-porcelana/90 leading-relaxed">
+              <p className="mt-5 max-w-xl text-base md:text-lg text-porcelana/90 leading-relaxed">
                 {courseBanner.description}
               </p>
             </RevealBlock>

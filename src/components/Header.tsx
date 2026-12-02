@@ -11,12 +11,19 @@ interface HeaderProps {
   variant?: "light" | "dark";
 }
 
-const NAV_ITEMS = [
-  { label: "Studio", href: "/", isTab: true },
-  { label: "Serviços", href: "/#servicos", isTab: false },
-  { label: "Galeria", href: "/#galeria", isTab: false },
-  { label: "Curso Manicure Perfeita", href: "/curso", isTab: true },
-  { label: "Contato", href: "/#contato", isTab: false },
+const TABS = [
+  {
+    label: "Studio",
+    sublabel: "Serviços e atendimento",
+    href: "/",
+    match: (path: string) => path === "/",
+  },
+  {
+    label: "Curso Manicure Perfeita",
+    sublabel: "Formação e módulos",
+    href: "/curso",
+    match: (path: string) => path.startsWith("/curso"),
+  },
 ];
 
 export function Header({ variant = "light" }: HeaderProps) {
@@ -36,7 +43,7 @@ export function Header({ variant = "light" }: HeaderProps) {
         return;
       }
 
-      if (currentY > 110 && currentY > lastScrollY.current + 6) {
+      if (currentY > 120 && currentY > lastScrollY.current + 8) {
         setHidden(true);
       } else if (currentY < lastScrollY.current - 6 || currentY <= 40) {
         setHidden(false);
@@ -54,9 +61,7 @@ export function Header({ variant = "light" }: HeaderProps) {
     if (!menuOpen) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setMenuOpen(false);
-      }
+      if (event.key === "Escape") setMenuOpen(false);
     };
 
     const previousOverflow = document.body.style.overflow;
@@ -69,12 +74,12 @@ export function Header({ variant = "light" }: HeaderProps) {
     };
   }, [menuOpen]);
 
-  const isDarkHeroAtTop = variant === "dark" && !scrolled && !menuOpen;
-  const whatsappHref = buildWhatsAppUrl(
-    pathname === "/curso"
-      ? SITE_CONFIG.whatsappCourseMessage
-      : SITE_CONFIG.whatsappStudioMessage
-  );
+  const isDarkAtTop = variant === "dark" && !scrolled && !menuOpen;
+  const isCoursePage = pathname.startsWith("/curso");
+  const ctaHref = isCoursePage
+    ? "/curso#investimento"
+    : buildWhatsAppUrl(SITE_CONFIG.whatsappStudioMessage);
+  const ctaLabel = isCoursePage ? "Inscrever-se" : "Agendar";
 
   return (
     <>
@@ -84,71 +89,89 @@ export function Header({ variant = "light" }: HeaderProps) {
         } ${
           scrolled
             ? "bg-porcelana text-cacau border-b border-areia"
-            : isDarkHeroAtTop
-            ? "bg-transparent text-branco border-b border-transparent"
-            : "bg-transparent text-cacau border-b border-transparent"
+            : isDarkAtTop
+            ? "bg-transparent text-branco border-b border-branco/10"
+            : "bg-porcelana/95 text-cacau border-b border-areia/70"
         }`}
       >
-        <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between px-5 md:px-16">
+        <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between gap-6 px-5 md:px-16">
+          {/* Marca oficial à esquerda */}
           <Link
             href="/"
             aria-label="Antoniele Santos Beauty Studio — Página inicial"
-            className="inline-flex items-center gap-3 py-1 transition-opacity duration-300 hover:opacity-80"
+            className="inline-flex items-center gap-3.5 py-1 transition-opacity duration-300 hover:opacity-80 shrink-0"
           >
-            <MonogramAS className="h-9 w-auto" />
+            <MonogramAS
+              tone={isDarkAtTop ? "white" : "cacau"}
+              className="h-9 w-auto"
+            />
+            <span className="hidden sm:flex flex-col leading-none">
+              <span className="font-serif text-[1.05rem] tracking-[0.01em]">
+                Antoniele Santos
+              </span>
+              <span
+                className={`mt-1 text-[10px] uppercase tracking-[0.2em] ${
+                  isDarkAtTop ? "text-areia/80" : "text-taupe-escuro"
+                }`}
+              >
+                Beauty Studio
+              </span>
+            </span>
           </Link>
 
-          {/* Navegação desktop */}
+          {/* Navegação principal em 2 abas claras */}
           <nav
-            aria-label="Navegação principal"
-            className="hidden lg:flex items-center gap-6"
+            aria-label="Abas principais"
+            className={`hidden md:inline-flex items-center rounded-[2px] border p-1 ${
+              isDarkAtTop
+                ? "border-branco/20 bg-espresso/60"
+                : "border-areia bg-linho/70"
+            }`}
           >
-            {NAV_ITEMS.map((item, idx) => {
-              const isActive =
-                item.isTab &&
-                (item.href === "/"
-                  ? pathname === "/"
-                  : pathname.startsWith(item.href));
-
+            {TABS.map((tab) => {
+              const active = tab.match(pathname);
               return (
-                <React.Fragment key={item.href}>
-                  {idx > 0 ? (
-                    <span
-                      aria-hidden="true"
-                      className={`text-xs select-none ${
-                        isDarkHeroAtTop ? "text-branco/35" : "text-taupe/60"
-                      }`}
-                    >
-                      ·
-                    </span>
-                  ) : null}
-                  <Link
-                    href={item.href}
-                    aria-current={isActive ? "page" : undefined}
-                    className={`link-underline py-1 editorial-label transition-opacity duration-300 ${
-                      isActive
-                        ? "link-underline-resting opacity-100"
-                        : "opacity-80 hover:opacity-100"
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
-                </React.Fragment>
+                <Link
+                  key={tab.href}
+                  href={tab.href}
+                  aria-current={active ? "page" : undefined}
+                  className={`px-5 py-2 rounded-[2px] editorial-label transition-colors duration-300 ${
+                    active
+                      ? isDarkAtTop
+                        ? "bg-taupe text-branco"
+                        : "bg-cacau text-branco"
+                      : isDarkAtTop
+                      ? "text-areia hover:text-branco"
+                      : "text-taupe-escuro hover:text-cacau"
+                  }`}
+                >
+                  {tab.label}
+                </Link>
               );
             })}
           </nav>
 
-          {/* CTA desktop + botão menu mobile */}
-          <div className="flex items-center gap-4">
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group hidden sm:inline-flex items-center gap-3 rounded-[2px] bg-taupe px-5 py-2.5 editorial-label text-branco transition-colors duration-300 hover:bg-taupe-escuro"
-            >
-              <span>Agendar</span>
-              <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-            </a>
+          {/* CTA à direita + menu mobile */}
+          <div className="flex items-center gap-3 shrink-0">
+            {isCoursePage ? (
+              <Link
+                href={ctaHref}
+                className="group hidden sm:inline-flex items-center gap-3 rounded-[2px] bg-taupe px-5 py-2.5 editorial-label text-branco transition-colors duration-300 hover:bg-taupe-escuro"
+              >
+                <span>{ctaLabel}</span>
+                <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+              </Link>
+            ) : (
+              <a
+                href={ctaHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group hidden sm:inline-flex items-center gap-3 rounded-[2px] bg-taupe px-5 py-2.5 editorial-label text-branco transition-colors duration-300 hover:bg-taupe-escuro"
+              >
+                <span>{ctaLabel}</span>
+                <ArrowRightIcon className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+              </a>
+            )}
 
             <button
               type="button"
@@ -156,7 +179,7 @@ export function Header({ variant = "light" }: HeaderProps) {
               aria-label="Abrir menu"
               aria-expanded={menuOpen}
               aria-controls="menu-mobile"
-              className="inline-flex lg:hidden items-center justify-center p-2 -mr-2"
+              className="inline-flex md:hidden items-center justify-center p-2 -mr-2"
             >
               <MenuIcon className="h-6 w-6" />
             </button>
@@ -171,16 +194,19 @@ export function Header({ variant = "light" }: HeaderProps) {
           role="dialog"
           aria-modal="true"
           aria-label="Menu de navegação"
-          className="fixed inset-0 z-50 flex flex-col justify-between bg-porcelana px-5 py-6 text-cacau md:px-16"
+          className="fixed inset-0 z-50 flex flex-col justify-between bg-porcelana px-5 py-6 text-cacau md:hidden"
         >
           <div className="flex items-center justify-between border-b border-areia pb-5">
             <Link
               href="/"
               onClick={() => setMenuOpen(false)}
               aria-label="Antoniele Santos Beauty Studio"
-              className="inline-flex items-center"
+              className="inline-flex items-center gap-3"
             >
-              <MonogramAS className="h-9 w-auto text-cacau" />
+              <MonogramAS tone="cacau" className="h-9 w-auto" />
+              <span className="font-serif text-lg text-cacau">
+                Antoniele Santos
+              </span>
             </Link>
 
             <button
@@ -193,36 +219,60 @@ export function Header({ variant = "light" }: HeaderProps) {
             </button>
           </div>
 
-          <nav aria-label="Menu mobile" className="my-auto flex flex-col gap-5 py-8">
-            {NAV_ITEMS.map((item, idx) => {
-              const isActive =
-                item.isTab &&
-                (item.href === "/"
-                  ? pathname === "/"
-                  : pathname.startsWith(item.href));
-
+          <nav aria-label="Menu mobile" className="my-auto flex flex-col gap-6 py-8">
+            {TABS.map((tab, idx) => {
+              const active = tab.match(pathname);
               return (
                 <Link
-                  key={item.href}
-                  href={item.href}
+                  key={tab.href}
+                  href={tab.href}
                   onClick={() => setMenuOpen(false)}
-                  aria-current={isActive ? "page" : undefined}
-                  className="group flex items-baseline justify-between border-b border-areia/70 pb-4"
+                  aria-current={active ? "page" : undefined}
+                  className="group flex items-baseline justify-between border-b border-areia pb-5"
                 >
-                  <span className="font-serif text-[2rem] leading-tight text-cacau">
-                    {item.label}
-                  </span>
-                  <span className="editorial-numeral text-sm text-taupe">
+                  <div>
+                    <span className="font-serif text-[2rem] leading-tight text-cacau block">
+                      {tab.label}
+                    </span>
+                    <span className="editorial-label text-taupe-escuro mt-1 block">
+                      {tab.sublabel}
+                    </span>
+                  </div>
+                  <span className="editorial-numeral text-base text-taupe">
                     0{idx + 1}
                   </span>
                 </Link>
               );
             })}
+
+            <div className="flex flex-col gap-3 pt-2">
+              <Link
+                href="/#servicos"
+                onClick={() => setMenuOpen(false)}
+                className="editorial-label text-taupe-escuro py-1"
+              >
+                Serviços do Studio
+              </Link>
+              <Link
+                href="/#galeria"
+                onClick={() => setMenuOpen(false)}
+                className="editorial-label text-taupe-escuro py-1"
+              >
+                Galeria de Trabalhos
+              </Link>
+              <Link
+                href="/curso#modulos"
+                onClick={() => setMenuOpen(false)}
+                className="editorial-label text-taupe-escuro py-1"
+              >
+                Módulos do Curso
+              </Link>
+            </div>
           </nav>
 
           <div className="flex flex-col gap-4 border-t border-areia pt-6">
             <a
-              href={whatsappHref}
+              href={buildWhatsAppUrl()}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMenuOpen(false)}

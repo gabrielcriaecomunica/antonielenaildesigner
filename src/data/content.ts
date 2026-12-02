@@ -1,6 +1,7 @@
 export interface ServiceItem {
   number: string;
   title: string;
+  subtitle: string;
   description: string;
   duration: string;
   price: string;
@@ -15,8 +16,6 @@ export interface GalleryItem {
   caption: string;
   service: string;
   aspect: "3/4" | "4/5";
-  colSpanDesktop: string;
-  offsetDesktop: string;
 }
 
 export interface PillarItem {
@@ -37,6 +36,7 @@ export interface CourseModule {
   title: string;
   lessons: string;
   description: string;
+  topics: string[];
   image: string;
   imageAlt: string;
   isBonus?: boolean;
@@ -64,7 +64,7 @@ export const SITE_CONFIG = {
   whatsappStudioMessage:
     "Olá, Antoniele. Gostaria de consultar os horários disponíveis para atendimento no studio.",
   whatsappCourseMessage:
-    "Olá, Antoniele. Quero tirar uma dúvida sobre a inscrição no curso Manicure Perfeita.",
+    "Olá, Antoniele. Quero fazer minha inscrição no curso Manicure Perfeita.",
   address: {
     street: "Rua Exemplo Editorial, 148 — Sala 04",
     neighborhood: "Jardins",
@@ -78,7 +78,7 @@ export const SITE_CONFIG = {
     studioTitle: "Antoniele Santos Beauty Studio · Nail Designer",
     studioDescription:
       "Alongamento em gel, alinhamento de lâmina e esmaltação em gel com acabamento limpo e biossegurança rigorosa.",
-    courseTitle: "Curso Manicure Perfeita · Antoniele Santos",
+    courseTitle: "Curso Manicure Perfeita",
     courseDescription:
       "Formação online para manicures que buscam preparo preciso, alinhamento limpo e acabamento duradouro.",
   },
@@ -93,95 +93,135 @@ export function buildWhatsAppUrl(customMessage?: string): string {
 
 /**
  * ============================================================================
- * PÁGINA 1 — STUDIO (/)
+ * PÁGINA 1 — STUDIO E SERVIÇOS (/)
  * ============================================================================
  */
 export const STUDIO_CONTENT = {
   hero: {
-    label: "NAIL DESIGNER",
-    titleBefore: "Unhas que ",
-    titleItalic: "falam",
-    titleAfter: " por você.",
+    label: "BEAUTY STUDIO · NAIL DESIGN",
+    titleBefore: "Unhas com ",
+    titleItalic: "acabamento",
+    titleAfter: " de ateliê.",
     subtitle:
-      "Alongamento, alinhamento de lâmina e esmaltação em gel com acabamento de ateliê.",
+      "Alongamento em gel, alinhamento de lâmina e esmaltação com preparo minucioso, biossegurança em autoclave e durabilidade real.",
     primaryCta: "Agendar horário",
-    secondaryCta: "Ver trabalhos",
+    secondaryCta: "Ver serviços",
     image: "/images/hero-alongamento-nude.jpg",
     imageAlt:
       "Close macro de unhas curtas em gel tom porcelana leitoso, cutícula limpa e brilho natural",
-    imageCaption: "Esmaltação leitosa · acabamento natural",
-  },
-
-  manifesto: {
-    label: "FILOSOFIA DO ATELIÊ",
-    text: "Cada atendimento respeita o ritmo da sua mão. Trabalhamos com tempo reservado, esterilização hospitalar em autoclave e técnica fina para que a unha cresça leve, firme e sem aspecto artificial até a próxima manutenção.",
+    imageCaption: "Esmaltação leitosa · tom porcelana",
+    highlights: [
+      { label: "Biossegurança", value: "Esterilização em autoclave" },
+      { label: "Durabilidade", value: "Manutenção a cada 3 a 4 semanas" },
+      { label: "Atendimento", value: "Horário reservado sem pressa" },
+    ],
   },
 
   services: {
-    label: "MENU DE SERVIÇOS",
-    titlePrefix: "Especialidade em ",
+    label: "SERVIÇOS DO STUDIO",
+    titlePrefix: "Especialidades em ",
     titleItalic: "mãos e pés",
+    subtitle:
+      "Selecione um procedimento abaixo para ver a técnica aplicada, o tempo médio de mesa e agendar diretamente pelo WhatsApp.",
     items: [
       {
         number: "01",
         title: "Alongamento",
+        subtitle: "Extensão sob medida em gel",
         description:
-          "Extensão sob medida com curvatura natural, espessura fina e resistência para o dia a dia.",
+          "Construção com espessura fina, curvatura natural e resistência pensada para acompanhar a rotina sem aspecto pesado.",
         duration: "2h30",
-        price: "a partir de R$ —",
+        price: "Sob consulta",
         image: "/images/servico-alongamento.jpg",
         imageAlt: "Unhas em gel vermelho clássico, cutícula limpa com precisão",
       },
       {
         number: "02",
         title: "Alinhamento de lâmina",
+        subtitle: "Nivelamento sobre a unha natural",
         description:
-          "Nivelamento estrutural sobre a própria unha para corrigir ondulações e proteger contra quebras.",
+          "Estrutura leve aplicada diretamente sobre a sua unha para corrigir ondulações, fortalecer e evitar quebras no crescimento.",
         duration: "1h45",
-        price: "a partir de R$ —",
+        price: "Sob consulta",
         image: "/images/servico-alinhamento.jpg",
-        imageAlt: "Alinhamento de lâmina em tom nude translúcido, brilho natural",
+        imageAlt:
+          "Alinhamento de lâmina em tom nude translúcido, brilho natural",
       },
       {
         number: "03",
         title: "Esmaltação em gel",
+        subtitle: "Cor próxima à cutícula e alto brilho",
         description:
-          "Cutilagem cuidadosa e cor aplicada próxima à área da cutícula, com brilho contínuo por semanas.",
+          "Cutilagem detalhada e aplicação uniforme de gel próximo à área da cutícula, mantendo brilho contínuo por semanas.",
         duration: "1h30",
-        price: "a partir de R$ —",
+        price: "Sob consulta",
         image: "/images/servico-esmaltacao-gel.jpg",
         imageAlt: "Esmaltação em gel tom cacau profundo, cutícula limpa",
       },
       {
         number: "04",
         title: "Manicure e pedicure em gel",
+        subtitle: "Cuidado completo de mãos e pés",
         description:
-          "Atendimento completo para mãos e pés com foco em limpeza precisa e durabilidade prolongada.",
+          "Combinação de preparo limpo, nivelamento e esmaltação em gel para mãos e pés com acabamento uniforme.",
         duration: "2h30",
-        price: "a partir de R$ —",
-        image: "/images/servico-manicure-pedicure-gel.jpg",
-        imageAlt: "Manicure e pedicure em gel, tecido cru, luz suave",
+        price: "Sob consulta",
+        image: "/images/galeria-01-porcelana-leitoso.jpg",
+        imageAlt: "Acabamento limpo em gel tom porcelana leitoso",
       },
       {
         number: "05",
         title: "Manicure e pedicure tradicional",
+        subtitle: "Cuidado clássico e hidratação",
         description:
-          "Cuidado clássico com remoção segura, hidratação e esmaltação tradicional de acabamento limpo.",
+          "Remoção cuidadosa, limpeza precisa de cutículas, hidratação e esmaltação tradicional com acabamento limpo.",
         duration: "1h30",
-        price: "a partir de R$ —",
-        image: "/images/servico-tradicional.jpg",
-        imageAlt: "Manicure tradicional, acabamento limpo, mármore claro",
+        price: "Sob consulta",
+        image: "/images/galeria-02-alinhamento-natural.jpg",
+        imageAlt: "Unhas naturais cuidadas e alinhadas com brilho suave",
       },
     ] satisfies ServiceItem[],
-    otherServicesNote:
-      "Também no studio: design de sobrancelhas, brow lamination, lash lifting, extensão de cílios e depilação facial.",
+    otherServicesTitle: "Também realizados no studio",
+    otherServicesList: [
+      "Design de sobrancelhas",
+      "Brow lamination",
+      "Lash lifting",
+      "Extensão de cílios",
+      "Depilação facial",
+    ],
+  },
+
+  essence: {
+    label: "FILOSOFIA DO STUDIO",
+    manifesto:
+      "Cada atendimento respeita o ritmo e a anatomia da sua mão. Trabalhamos com tempo reservado, esterilização hospitalar em autoclave e técnica fina para que a unha cresça leve e firme até a próxima manutenção.",
+    pillars: [
+      {
+        number: "01",
+        title: "Biossegurança de verdade",
+        description:
+          "Alicates, espátulas e brocas passam por lavagem enzimática, embalagem individual e ciclo completo de autoclave antes de cada atendimento.",
+      },
+      {
+        number: "02",
+        title: "Durabilidade sem descolamento",
+        description:
+          "Preparo químico e mecânico equilibrado para manter a aderência intacta, com retorno programado apenas a cada 3 ou 4 semanas.",
+      },
+      {
+        number: "03",
+        title: "Formato para a sua mão",
+        description:
+          "Comprimento, ponto de tensão e simetria desenhados conforme a proporção natural dos dedos e a rotina de cada cliente.",
+      },
+    ] satisfies PillarItem[],
   },
 
   gallery: {
-    label: "GALERIA SELECIONADA",
-    statementPrefix: "Proporção fina, cutícula ",
-    statementItalic: "limpa",
-    statementSuffix: " e brilho sem excesso.",
+    label: "PORTFÓLIO RECENTE",
+    titlePrefix: "Proporção fina, cutícula ",
+    titleItalic: "limpa",
+    titleSuffix: " e brilho controlado.",
     instagramCta: "Ver mais no Instagram @neli.naildesigner",
     items: [
       {
@@ -191,8 +231,6 @@ export const STUDIO_CONTENT = {
         caption: "Tom porcelana leitoso",
         service: "Esmaltação em gel",
         aspect: "3/4",
-        colSpanDesktop: "md:col-span-5",
-        offsetDesktop: "md:mt-0",
       },
       {
         id: "g2",
@@ -200,9 +238,7 @@ export const STUDIO_CONTENT = {
         alt: "Alinhamento de lâmina translúcido com acabamento natural",
         caption: "Nivelamento sobre lâmina natural",
         service: "Alinhamento de lâmina",
-        aspect: "4/5",
-        colSpanDesktop: "md:col-span-4 md:col-start-7",
-        offsetDesktop: "md:mt-20",
+        aspect: "3/4",
       },
       {
         id: "g3",
@@ -210,9 +246,7 @@ export const STUDIO_CONTENT = {
         alt: "Esmaltação em gel marrom cacau em formato quadrado",
         caption: "Tom cacau profundo em gel",
         service: "Esmaltação em gel",
-        aspect: "4/5",
-        colSpanDesktop: "md:col-span-5 md:col-start-2",
-        offsetDesktop: "md:mt-12",
+        aspect: "3/4",
       },
       {
         id: "g4",
@@ -221,8 +255,6 @@ export const STUDIO_CONTENT = {
         caption: "Vermelho clássico e cutícula limpa",
         service: "Alongamento",
         aspect: "3/4",
-        colSpanDesktop: "md:col-span-4 md:col-start-8",
-        offsetDesktop: "md:mt-0",
       },
       {
         id: "g5",
@@ -230,9 +262,7 @@ export const STUDIO_CONTENT = {
         alt: "Detalhe de ponto de luz e cobertura uniforme em tom cacau",
         caption: "Ponto de luz e simetria",
         service: "Esmaltação em gel",
-        aspect: "4/5",
-        colSpanDesktop: "md:col-span-4 md:col-start-2",
-        offsetDesktop: "md:mt-10",
+        aspect: "3/4",
       },
       {
         id: "g6",
@@ -241,42 +271,13 @@ export const STUDIO_CONTENT = {
         caption: "Lavanda suave em formato quadrado",
         service: "Esmaltação em gel",
         aspect: "3/4",
-        colSpanDesktop: "md:col-span-5 md:col-start-7",
-        offsetDesktop: "md:mt-24",
       },
     ] satisfies GalleryItem[],
   },
 
-  pillars: {
-    label: "POR QUE A ANTONIELE",
-    titlePrefix: "Critério técnico em ",
-    titleItalic: "cada etapa",
-    items: [
-      {
-        number: "01",
-        title: "Biossegurança de verdade",
-        description:
-          "Todos os alicates, espátulas e brocas passam por lavagem enzimática, embalagem individual e esterilização completa em autoclave antes de cada cliente.",
-      },
-      {
-        number: "02",
-        title: "Durabilidade",
-        description:
-          "Preparo químico e mecânico equilibrado para que a estrutura permaneça intacta, sem descolamentos, com manutenção apenas a cada 3 ou 4 semanas.",
-      },
-      {
-        number: "03",
-        title: "Formato pensado para a sua mão",
-        description:
-          "Comprimento e curvatura desenhados conforme a proporção dos seus dedos e sua rotina, evitando espessura excessiva ou aspecto artificial.",
-      },
-    ] satisfies PillarItem[],
-  },
-
   testimonials: {
-    label: "CLIENTES DO STUDIO",
-    /** Substitua pelos relatos reais das clientes quando desejar */
-    note: "Depoimentos ilustrativos para substituição",
+    label: "DEPOIMENTOS",
+    note: "Relatos ilustrativos",
     items: [
       {
         id: "t1",
@@ -310,12 +311,12 @@ export const STUDIO_CONTENT = {
   },
 
   courseBanner: {
-    label: "FORMAÇÃO ONLINE",
+    label: "FORMAÇÃO ONLINE PARA PROFISSIONAIS",
     titlePrefix: "Aprenda o método. ",
     titleItalic: "Curso Manicure Perfeita.",
     description:
-      "Do preparo da lâmina ao acabamento final e fotografia: toda a técnica do studio organizada em aulas objetivas para você atender com segurança.",
-    cta: "Conhecer o curso",
+      "Conheça a aba do curso com a grade completa de módulos, do preparo e biossegurança ao alinhamento, esmaltação em gel e fotografia.",
+    cta: "Ver módulos do curso",
   },
 
   contact: {
@@ -323,7 +324,7 @@ export const STUDIO_CONTENT = {
     titlePrefix: "Reserve seu ",
     titleItalic: "horário",
     description:
-      "Os atendimentos são realizados exclusivamente com hora marcada pelo WhatsApp, para garantir tempo calmo e dedicação individual.",
+      "Os atendimentos acontecem com hora marcada via WhatsApp para garantir preparo cuidadoso e dedicação exclusiva durante toda a sessão.",
     cta: "Agendar pelo WhatsApp",
   },
 };
@@ -337,159 +338,197 @@ export const COURSE_CONTENT = {
   checkoutUrl: buildWhatsAppUrl(SITE_CONFIG.whatsappCourseMessage),
 
   hero: {
-    label: "CURSO ONLINE",
+    label: "FORMAÇÃO ONLINE · ANTONIELE SANTOS",
     titleBefore: "Manicure ",
     titleItalic: "Perfeita",
     subtitle:
-      "O método da Antoniele, do preparo ao acabamento, para você entregar unhas impecáveis com segurança.",
+      "O método completo da Antoniele Santos — da biossegurança e preparo da lâmina ao alinhamento, esmaltação em gel e fotografia de acabamento.",
     cta: "Quero me inscrever",
-    secondaryCta: "Ver módulos do curso",
-    image: "/images/curso-hero-antoniele.jpg",
-    imageAlt: "Retrato editorial da Antoniele trabalhando em mesa limpa",
-    imageCaption: "Antoniele Santos · Técnica em mesa",
+    secondaryCta: "Ver grade de módulos",
+    image: "/images/galeria-04-vermelho-classico.jpg",
+    imageAlt:
+      "Acabamento de precisão em manicure em gel vermelho clássico e tesoura de cutícula",
+    imageCaption: "Técnica de precisão em mesa · Câmera macro",
+    stats: [
+      { label: "Estrutura", value: "6 módulos + bônus" },
+      { label: "Carga prática", value: "32 aulas em macro" },
+      { label: "Acesso", value: "12 meses ilimitado" },
+      { label: "Conclusão", value: "Certificado digital" },
+    ],
   },
 
   audience: {
-    label: "PARA QUEM É",
-    titlePrefix: "Feito para quem busca ",
+    label: "PARA QUEM É A FORMAÇÃO",
+    titlePrefix: "Pensado para quem busca ",
     titleItalic: "precisão",
     columns: [
       {
         number: "01",
-        title: "Para você que está começando",
+        title: "Para quem está começando",
         points: [
-          "Quer aprender uma base sólida desde o primeiro dia, sem vícios de técnica.",
-          "Precisa entender materiais, brocas e preparo seguro antes de atender suas primeiras clientes.",
-          "Busca um passo a passo direto para fazer cutilagem limpa e esmaltação sem escorrer.",
+          "Construir uma base técnica segura desde o início, sem vícios de lixamento ou cutilagem.",
+          "Saber exatamente quais brocas, géis e alicates investir antes de atender as primeiras clientes.",
+          "Seguir um roteiro claro de atendimento do preparo ao selamento final.",
         ],
       },
       {
         number: "02",
-        title: "Para você que já atende e quer mais precisão",
+        title: "Para quem já atende em mesa",
         points: [
-          "Sente que o acabamento próximo à cutícula ainda pode ficar mais limpo e uniforme.",
-          "Quer reduzir descolamentos precoces e aumentar o intervalo entre manutenções.",
-          "Deseja padronizar a qualidade das fotos para atrair clientes que valorizam o trabalho manual.",
+          "Deixar a área da cutícula limpa e uniforme, sem degraus ou escorrimento de esmalte.",
+          "Eliminar descolamentos precoces e aumentar a retenção entre manutenções.",
+          "Padronizar as fotos do portfólio com luz natural para valorizar o próprio trabalho.",
         ],
       },
     ],
   },
 
   modules: {
-    label: "CONTEÚDO PROGRAMÁTICO",
-    titlePrefix: "O que você vai ",
-    titleItalic: "aprender",
+    label: "GRADE COMPLETA DO CURSO",
+    titlePrefix: "Os módulos ",
+    titleItalic: "passo a passo",
+    subtitle:
+      "Cada módulo foi gravado em ângulo aproximado para mostrar pressão de broca, controle de pincel e ponto de luz em tempo real.",
     items: [
       {
         number: "00",
         title: "Boas-vindas",
         lessons: "3 aulas",
         description:
-          "Apresentação da metodologia do curso, organização da rotina de estudos e orientações para aproveitar cada módulo na bancada.",
-        image: "/images/curso-modulo-00-boas-vindas.jpg",
-        imageAlt: "Visão geral da bancada organizada do studio",
+          "Visão geral da metodologia do curso, organização da rotina de treino em casa e checklist de acompanhamento.",
+        topics: [
+          "Como aproveitar cada aula prática na bancada",
+          "Mentalidade de acabamento de ateliê e postura em mesa",
+          "Planejamento de treinos semanais para ganhar segurança",
+        ],
+        image: "/images/galeria-01-porcelana-leitoso.jpg",
+        imageAlt: "Padrão de acabamento limpo do método Manicure Perfeita",
       },
       {
         number: "01",
         title: "Materiais e resumo sobre biossegurança",
         lessons: "5 aulas",
         description:
-          "Lista enxuta de produtos e instrumentais que realmente funcionam, além do protocolo completo de higienização, esterilização e descarte seguro.",
-        image: "/images/curso-modulo-01-biosseguranca.jpg",
-        imageAlt: "Instrumentais higienizados em envelope de autoclave",
+          "Seleção enxuta de produtos que realmente funcionam e protocolo completo de limpeza e esterilização para proteger você e sua cliente.",
+        topics: [
+          "Lista comentada de alicates, tesouras, brocas e pincéis",
+          "Preparadores químicos e função de cada camada na lâmina",
+          "Lavagem enzimática, embalagem individual e ciclo de autoclave",
+        ],
+        image: "/images/galeria-04-vermelho-classico.jpg",
+        imageAlt: "Instrumentais de precisão e controle de cutícula limpa",
       },
       {
         number: "02",
         title: "Preparação",
         lessons: "6 aulas",
         description:
-          "Leitura da lâmina natural, afastamento e limpeza da área da cutícula sem agressão, e controle de oleosidade para evitar infiltrações.",
+          "A etapa que define a durabilidade do procedimento: leitura correta da lâmina natural, limpeza sem agressão e controle de oleosidade.",
+        topics: [
+          "Identificação de tipos de lâmina e sensibilidade da pele",
+          "Afastamento e limpeza profunda da área da cutícula",
+          "Lixamento de aderência na granulação certa sem desgaste",
+        ],
         image: "/images/curso-modulo-02-preparacao.jpg",
-        imageAlt: "Preparo de cutícula e limpeza da lâmina em macro",
+        imageAlt: "Preparo minucioso da área da cutícula em câmera macro",
       },
       {
         number: "03",
         title: "Aplicação: alinhamento",
         lessons: "6 aulas",
         description:
-          "Controle de produto, criação do ápice na medida certa e nivelamento uniforme para corrigir imperfeições sem deixar a unha pesada.",
+          "Controle preciso de base e gel para nivelar ondulações, estruturar o ponto de tensão e manter a borda fina.",
+        topics: [
+          "Dosagem correta de produto para evitar excesso nas laterais",
+          "Construção de ápice equilibrado para unhas curtas e médias",
+          "Nivelamento automático e correção de assimetrias da lâmina",
+        ],
         image: "/images/curso-modulo-03-alinhamento.jpg",
-        imageAlt: "Aplicação e ponto de tensão no alinhamento de lâmina",
+        imageAlt: "Alinhamento translúcido sobre lâmina natural com brilho limpo",
       },
       {
         number: "04",
         title: "Esmaltação em gel",
         lessons: "5 aulas",
         description:
-          "Técnica de aproximação com pincel fino, camadas niveladas sem marcas e aplicação uniforme de cores claras, nudes e tons escuros.",
+          "Aproximação limpa com pincel fino para que o crescimento demore a aparecer, sem manchas ou escorrimentos.",
+        topics: [
+          "Aproximação segura da cutícula com pincel liner",
+          "Esmaltação leitosa e tons claros sem marcas de pincelada",
+          "Cobertura uniforme em tons escuros (cacau e vermelho clássico)",
+        ],
         image: "/images/curso-modulo-04-esmaltacao.jpg",
-        imageAlt: "Esmaltação próxima à área da cutícula sem escorrer",
+        imageAlt: "Esmaltação em gel marrom cacau próxima à área da cutícula",
       },
       {
         number: "05",
         title: "Acabamento",
         lessons: "4 aulas",
         description:
-          "Lixamento técnico de simetria, vedação correta da borda livre, ponto de luz contínuo e cuidados finais para fotografar na hora.",
+          "Lixamento técnico de simetria, vedação correta da borda livre e selamento espelhado que resiste às semanas de uso.",
+        topics: [
+          "Simetria de ponta quadrada, redonda e amendoada curta",
+          "Remoção de excessos e acabamento inferior da borda",
+          "Selamento com top coat e leitura do ponto de luz contínuo",
+        ],
         image: "/images/curso-modulo-05-acabamento.jpg",
-        imageAlt: "Lixamento técnico de simetria e selamento final",
+        imageAlt: "Reflexo de luz contínuo e acabamento espelhado em gel",
       },
       {
         number: "Bônus",
         title: "Estilo de fotografia",
         lessons: "3 aulas",
         description:
-          "Como posicionar a mão, aproveitar a luz natural lateral da janela e editar com sobriedade usando apenas o celular para valorizar o acabamento.",
+          "Como posicionar a mão, aproveitar a luz natural lateral e editar com sobriedade usando apenas o celular.",
+        topics: [
+          "Ângulos elegantes que valorizam unhas curtas e alongadas",
+          "Aproveitamento de luz natural lateral sem reflexos duros",
+          "Ajustes discretos no celular preservando o tom real da pele",
+        ],
         image: "/images/curso-modulo-bonus-fotografia.jpg",
-        imageAlt: "Composição de foto de mão com luz lateral de janela",
+        imageAlt: "Enquadramento editorial de mão em luz lateral natural",
         isBonus: true,
       },
     ] satisfies CourseModule[],
   },
 
   teacher: {
-    label: "SOBRE A PROFESSORA",
+    label: "A PROFESSORA",
     titlePrefix: "Antoniele ",
     titleItalic: "Santos",
-    image: "/images/curso-professora-antoniele.jpg",
-    imageAlt: "Retrato de Antoniele Santos, luz natural, fundo neutro",
-    imageCaption: "Fundadora do Antoniele Santos Beauty Studio",
     paragraphs: [
       "À frente do Antoniele Santos Beauty Studio, Antoniele construiu sua agenda priorizando o que raramente se ensina com calma: respeito à saúde da lâmina natural, limpeza minuciosa e proporção fiel a cada mão.",
-      "Depois de anos refinando processos em mesa de atendimento real e respondendo dúvidas de colegas sobre preparo e alinhamento, reuniu seu método completo em aulas claras, gravadas em câmera macro para mostrar cada ângulo de pincel e broca.",
+      "Depois de anos refinando processos em mesa de atendimento real e respondendo dúvidas de colegas sobre preparo e alinhamento, organizou seu método completo em aulas diretas, gravadas em câmera macro para mostrar cada ângulo de pincel e broca.",
+    ],
+    showcaseImages: [
+      {
+        src: "/images/galeria-01-porcelana-leitoso.jpg",
+        alt: "Acabamento porcelana leitoso executado por Antoniele Santos",
+        caption: "Acabamento em gel tom porcelana",
+      },
+      {
+        src: "/images/galeria-03-cacau-profundo.jpg",
+        alt: "Esmaltação em gel marrom cacau executado por Antoniele Santos",
+        caption: "Precisão de cobertura em tom cacau",
+      },
     ],
   },
 
-  results: {
-    label: "RESULTADOS DE ALUNAS",
-    titlePrefix: "Antes e ",
-    titleItalic: "depois",
-    description:
-      "Deslize o marcador central para comparar a evolução na limpeza da cutícula, nivelamento da lâmina e alinhamento do brilho.",
-    beforeImage: "/images/curso-resultado-antes.jpg",
-    beforeAlt: "Antes: lâmina sem alinhamento e cutícula ressecada",
-    beforeLabel: "Antes",
-    afterImage: "/images/curso-resultado-depois.jpg",
-    afterAlt: "Depois: técnica aplicada por aluna, acabamento limpo",
-    afterLabel: "Depois do método",
-  },
-
   pricing: {
-    label: "INSCRIÇÃO",
+    label: "MATRÍCULA",
     titlePrefix: "Investimento no ",
     titleItalic: "curso",
     courseName: "Curso Manicure Perfeita",
-    /** Substitua pelo valor real do curso */
     installmentLabel: "12x de R$ —",
     cashPriceLabel: "ou R$ — à vista",
     cta: "Garantir minha vaga",
     includes: [
-      "Acesso completo aos módulos 00 ao 05 em alta definição",
+      "Acesso integral aos módulos 00 ao 05 em alta definição",
       "Módulo Bônus: Estilo de fotografia para nail designers",
-      "Acesso por 1 ano para assistir no seu ritmo",
+      "12 meses de acesso para assistir e revisar no seu ritmo",
       "Certificado digital de conclusão assinado por Antoniele Santos",
-      "Espaço de dúvidas direto na plataforma de alunas",
-      "Atualizações de aulas incluídas durante o período de acesso",
+      "Suporte para dúvidas diretamente na plataforma de alunas",
+      "Atualizações incluídas durante todo o período de acesso",
     ],
   },
 
@@ -504,39 +543,39 @@ export const COURSE_CONTENT = {
           "Você terá acesso integral durante 12 meses a partir da confirmação da inscrição, podendo rever cada módulo quantas vezes precisar pelo celular, tablet ou computador.",
       },
       {
-        question: "Qual é a duração total do curso?",
+        question: "As aulas servem para quem está começando do zero?",
         answer:
-          "As aulas são diretas e divididas por etapa, somando cerca de — horas de conteúdo prático em câmera macro para facilitar a aplicação imediata em mesa.",
+          "Sim. A sequência começa pela escolha enxuta de materiais e biossegurança antes de avançar para preparo, alinhamento, esmaltação em gel e acabamento.",
       },
       {
-        question: "Preciso já ter todos os materiais antes de começar?",
+        question: "Preciso já ter todos os materiais antes de me inscrever?",
         answer:
-          "Não. Logo no Módulo 01 você recebe a lista comentada do que realmente vale o investimento para não comprar produtos desnecessários antes de praticar.",
+          "Não. Logo no Módulo 01 você recebe a orientação do que realmente vale o investimento para não gastar com produtos desnecessários antes de praticar.",
       },
       {
         question: "O curso emite certificado de conclusão?",
         answer:
-          "Sim. Ao concluir todas as aulas na plataforma, seu certificado digital em nome completo é liberado automaticamente para download.",
+          "Sim. Ao concluir todas as aulas na plataforma, seu certificado digital em nome completo é liberado automaticamente.",
       },
       {
         question: "Como funciona o suporte para dúvidas?",
         answer:
-          "Você pode deixar suas perguntas abaixo de cada aula diretamente na área de alunas, com acompanhamento da equipe e da Antoniele.",
+          "Você pode enviar suas perguntas abaixo de cada aula na plataforma de alunas, com retorno da Antoniele e da equipe.",
       },
       {
         question: "Quais são as formas de pagamento?",
         answer:
-          "Você pode pagar no cartão de crédito em até 12 parcelas, no PIX à vista ou por boleto bancário, com liberação imediata para cartão e PIX.",
+          "Cartão de crédito em até 12 parcelas, PIX à vista ou boleto bancário, com liberação imediata para cartão e PIX.",
       },
     ] satisfies FaqItem[],
   },
 
   finalCta: {
-    label: "PRÓXIMA TURMA ABERTA",
-    titlePrefix: "Comece hoje a refinar ",
-    titleItalic: "cada detalhe",
+    label: "INSCRIÇÕES ABERTAS",
+    titlePrefix: "Leve a precisão de ateliê para a ",
+    titleItalic: "sua mesa",
     description:
-      "Entre para o Curso Manicure Perfeita e leve a precisão do acabamento de ateliê para a sua mesa de atendimento.",
+      "Entre para o Curso Manicure Perfeita e domine preparo, alinhamento e esmaltação em gel com segurança.",
     cta: "Quero me inscrever",
   },
 };

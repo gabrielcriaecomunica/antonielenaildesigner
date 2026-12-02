@@ -4,10 +4,9 @@ import { Footer } from "@/components/Footer";
 import { CustomCursor } from "@/components/CustomCursor";
 import { MobileFloatingCta } from "@/components/MobileFloatingCta";
 import { HeroStudio } from "@/components/studio/HeroStudio";
-import { Manifesto } from "@/components/studio/Manifesto";
 import { ServiceList } from "@/components/studio/ServiceList";
-import { Gallery } from "@/components/studio/Gallery";
 import { WhyAntoniele } from "@/components/studio/WhyAntoniele";
+import { Gallery } from "@/components/studio/Gallery";
 import { Testimonials } from "@/components/studio/Testimonials";
 import { CourseBanner } from "@/components/studio/CourseBanner";
 import { ContactSection } from "@/components/studio/ContactSection";
@@ -64,10 +63,9 @@ export default function StudioPage() {
       <Header variant="light" />
       <main id="conteudo-principal">
         <HeroStudio />
-        <Manifesto />
         <ServiceList />
-        <Gallery />
         <WhyAntoniele />
+        <Gallery />
         <Testimonials />
         <CourseBanner />
         <ContactSection />

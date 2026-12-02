@@ -6,14 +6,20 @@ import { SITE_CONFIG, buildWhatsAppUrl } from "@/data/content";
 export function Footer() {
   return (
     <footer className="bg-espresso text-branco">
-      <div className="mx-auto max-w-[1440px] px-5 pt-20 pb-12 md:px-16 md:pt-28 md:pb-16">
-        <div className="grid grid-cols-1 gap-14 border-b border-branco/15 pb-16 md:grid-cols-12 md:gap-8">
+      <div className="mx-auto max-w-[1440px] px-5 pt-20 pb-12 md:px-16 md:pt-24 md:pb-14">
+        <div className="grid grid-cols-1 gap-14 border-b border-branco/15 pb-14 md:grid-cols-12 md:gap-8 md:items-start">
           <div className="md:col-span-5">
-            <FullLogo align="left" className="text-branco" />
+            <Link
+              href="/"
+              aria-label="Antoniele Santos Beauty Studio"
+              className="inline-block"
+            >
+              <FullLogo tone="white" className="w-56 md:w-64 h-auto" />
+            </Link>
           </div>
 
           <div className="md:col-span-3 md:col-start-7">
-            <p className="editorial-label text-areia/75 mb-5">Páginas</p>
+            <p className="editorial-label text-areia/75 mb-5">Navegação</p>
             <ul className="flex flex-col gap-3 text-base">
               <li>
                 <Link
@@ -51,7 +57,7 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-3">
-            <p className="editorial-label text-areia/75 mb-5">Contato</p>
+            <p className="editorial-label text-areia/75 mb-5">Atendimento</p>
             <ul className="flex flex-col gap-3 text-base">
               <li>
                 <a
