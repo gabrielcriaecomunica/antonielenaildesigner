@@ -29,7 +29,7 @@ export function EditorialImage({
     <figure className={`group ${className}`}>
       <RevealImage
         priority={priority}
-        className={`relative w-full ${aspectClass} bg-linho rounded-[2px]`}
+        className={`relative w-full ${aspectClass} bg-linho border border-areia/60 rounded-[2px]`}
       >
         <div
           className="relative h-full w-full"

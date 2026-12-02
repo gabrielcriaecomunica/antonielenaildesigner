@@ -1,7 +1,7 @@
 "use client";
 
-import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import React, { useRef } from "react";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 
 export const EDITORIAL_EASE = [0.2, 0.7, 0.2, 1] as const;
 
@@ -27,6 +27,8 @@ export function RevealLines({
   immediate = false,
 }: RevealLinesProps) {
   const prefersReduced = useReducedMotion();
+  const containerRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(containerRef, { once: true, amount: "some" });
   const Tag = as;
 
   if (prefersReduced) {
@@ -41,49 +43,47 @@ export function RevealLines({
     );
   }
 
+  const shouldShow = immediate || isInView;
   const MotionContainer = motion[as];
 
   return (
-    <MotionContainer
-      className={className}
-      initial="hidden"
-      {...(immediate
-        ? { animate: "visible" }
-        : {
-            whileInView: "visible",
-            viewport: { once: true, amount: 0.2 },
-          })}
-      variants={{
-        hidden: {},
-        visible: {
-          transition: {
-            staggerChildren: 0.06,
-            delayChildren: delay,
+    <div ref={containerRef}>
+      <MotionContainer
+        className={className}
+        initial="hidden"
+        animate={shouldShow ? "visible" : "hidden"}
+        variants={{
+          hidden: {},
+          visible: {
+            transition: {
+              staggerChildren: 0.06,
+              delayChildren: delay,
+            },
           },
-        },
-      }}
-    >
-      {lines.map((line, index) => (
-        <span key={index} className="block overflow-hidden">
-          <motion.span
-            className={`block ${lineClassName}`}
-            variants={{
-              hidden: { opacity: 0, y: 16 },
-              visible: {
-                opacity: 1,
-                y: 0,
-                transition: {
-                  duration: 0.6,
-                  ease: EDITORIAL_EASE,
+        }}
+      >
+        {lines.map((line, index) => (
+          <span key={index} className="block overflow-hidden">
+            <motion.span
+              className={`block ${lineClassName}`}
+              variants={{
+                hidden: { opacity: 0, y: 16 },
+                visible: {
+                  opacity: 1,
+                  y: 0,
+                  transition: {
+                    duration: 0.6,
+                    ease: EDITORIAL_EASE,
+                  },
                 },
-              },
-            }}
-          >
-            {line}
-          </motion.span>
-        </span>
-      ))}
-    </MotionContainer>
+              }}
+            >
+              {line}
+            </motion.span>
+          </span>
+        ))}
+      </MotionContainer>
+    </div>
   );
 }
 
@@ -101,29 +101,29 @@ export function RevealBlock({
   immediate = false,
 }: RevealBlockProps) {
   const prefersReduced = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const isInView = useInView(ref, { once: true, amount: "some" });
 
   if (prefersReduced) {
     return <div className={className}>{children}</div>;
   }
 
+  const shouldShow = immediate || isInView;
+
   return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 16 }}
-      {...(immediate
-        ? { animate: { opacity: 1, y: 0 } }
-        : {
-            whileInView: { opacity: 1, y: 0 },
-            viewport: { once: true, amount: 0.15 },
-          })}
-      transition={{
-        duration: 0.6,
-        delay,
-        ease: EDITORIAL_EASE,
-      }}
-    >
-      {children}
-    </motion.div>
+    <div ref={ref} className={className}>
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={shouldShow ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+        transition={{
+          duration: 0.6,
+          delay,
+          ease: EDITORIAL_EASE,
+        }}
+      >
+        {children}
+      </motion.div>
+    </div>
   );
 }
 
@@ -134,9 +134,9 @@ interface RevealImageProps {
 }
 
 /**
- * Reveal editorial de imagem: máscara (clip-path de baixo para cima)
- * e escala suave de 1.06 para 1 ao entrar na tela.
- * Para imagens `priority` (LCP acima da dobra), mantém visibilidade imediata.
+ * Reveal editorial de imagem: observa o contêiner externo não recortado
+ * para garantir que o IntersectionObserver dispare corretamente, enquanto
+ * aplica máscara (clip-path de baixo para cima) e zoom 1.06 -> 1 no filho.
  */
 export function RevealImage({
   children,
@@ -144,28 +144,36 @@ export function RevealImage({
   priority = false,
 }: RevealImageProps) {
   const prefersReduced = useReducedMotion();
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(wrapperRef, { once: true, amount: "some" });
 
   if (prefersReduced || priority) {
-    return <div className={`overflow-hidden ${className}`}>{children}</div>;
+    return (
+      <div className={`relative overflow-hidden ${className}`}>{children}</div>
+    );
   }
 
   return (
-    <motion.div
-      className={`overflow-hidden ${className}`}
-      initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
-      whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.85, ease: EDITORIAL_EASE }}
-    >
+    <div ref={wrapperRef} className={`relative overflow-hidden ${className}`}>
       <motion.div
-        className="h-full w-full"
-        initial={{ scale: 1.06 }}
-        whileInView={{ scale: 1 }}
-        viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.95, ease: EDITORIAL_EASE }}
+        className="absolute inset-0"
+        initial={{ clipPath: "inset(100% 0% 0% 0%)" }}
+        animate={
+          isInView
+            ? { clipPath: "inset(0% 0% 0% 0%)" }
+            : { clipPath: "inset(100% 0% 0% 0%)" }
+        }
+        transition={{ duration: 0.85, ease: EDITORIAL_EASE }}
       >
-        {children}
+        <motion.div
+          className="relative h-full w-full"
+          initial={{ scale: 1.06 }}
+          animate={isInView ? { scale: 1 } : { scale: 1.06 }}
+          transition={{ duration: 0.95, ease: EDITORIAL_EASE }}
+        >
+          {children}
+        </motion.div>
       </motion.div>
-    </motion.div>
+    </div>
   );
 }
