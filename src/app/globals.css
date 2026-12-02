@@ -38,7 +38,8 @@ html {
 body {
   background-color: var(--porcelana);
   color: var(--cacau);
-  font-family: var(--font-hanken), "Hanken Grotesk", system-ui, sans-serif;
+  font-family: var(--font-bodoni), "Bodoni Moda", Georgia, serif;
+  font-optical-sizing: auto;
   font-size: 1.0625rem;
   line-height: 1.65;
   font-weight: 400;
@@ -58,6 +59,7 @@ body {
 /* Escala tipográfica fixa e consistente */
 .display-h1 {
   font-family: var(--font-bodoni), "Bodoni Moda", Georgia, serif;
+  font-optical-sizing: auto;
   font-weight: 400;
   font-size: clamp(2.625rem, 6vw, 5.5rem);
   line-height: 0.98;
@@ -66,6 +68,7 @@ body {
 
 .display-h2 {
   font-family: var(--font-bodoni), "Bodoni Moda", Georgia, serif;
+  font-optical-sizing: auto;
   font-weight: 400;
   font-size: clamp(2rem, 4vw, 3.5rem);
   line-height: 1.08;
@@ -74,6 +77,7 @@ body {
 
 .display-h3 {
   font-family: var(--font-bodoni), "Bodoni Moda", Georgia, serif;
+  font-optical-sizing: auto;
   font-weight: 400;
   font-size: 1.5rem;
   line-height: 1.25;

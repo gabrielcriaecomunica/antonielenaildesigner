@@ -5,8 +5,9 @@ import { SITE_CONFIG } from "@/data/content";
 
 const bodoniModa = Bodoni_Moda({
   subsets: ["latin"],
-  weight: ["400"],
+  weight: "variable",
   style: ["normal", "italic"],
+  axes: ["opsz"],
   variable: "--font-bodoni",
   display: "swap",
 });
@@ -64,7 +65,7 @@ export default function RootLayout({
       lang="pt-BR"
       className={`${bodoniModa.variable} ${hankenGrotesk.variable}`}
     >
-      <body className="min-h-screen bg-porcelana text-cacau font-sans antialiased">
+      <body className="min-h-screen bg-porcelana text-cacau font-serif antialiased">
         <a
           href="#conteudo-principal"
           className="sr-only focus:not-sr-only focus:fixed focus:left-5 focus:top-5 focus:z-50 focus:bg-porcelana focus:px-4 focus:py-2 focus:text-xs focus:uppercase focus:tracking-[0.18em] focus:text-cacau focus:border focus:border-areia"
