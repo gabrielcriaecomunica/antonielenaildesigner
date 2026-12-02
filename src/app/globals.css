@@ -40,6 +40,7 @@ body {
   color: var(--cacau);
   font-family: var(--font-bodoni), "Bodoni Moda", Georgia, serif;
   font-optical-sizing: auto;
+  font-variation-settings: "opsz" 14;
   font-size: 1.0625rem;
   line-height: 1.65;
   font-weight: 400;
@@ -78,8 +79,9 @@ body {
 .display-h3 {
   font-family: var(--font-bodoni), "Bodoni Moda", Georgia, serif;
   font-optical-sizing: auto;
-  font-weight: 400;
-  font-size: 1.5rem;
+  font-variation-settings: "opsz" 24;
+  font-weight: 600;
+  font-size: 1.625rem;
   line-height: 1.25;
 }
 

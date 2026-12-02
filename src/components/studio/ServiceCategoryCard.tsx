@@ -40,8 +40,10 @@ export function ServiceCategoryCard({
             {category.procedures.length}{" "}
             {category.procedures.length === 1 ? "procedimento" : "procedimentos"}
           </span>
-          <h3 className="display-h3 text-cacau mb-2">{category.name}</h3>
-          <p className="text-[17px] leading-[1.65] text-taupe-escuro">
+          <h3 className="font-serif text-[1.75rem] font-semibold leading-tight text-cacau mb-2 [font-variation-settings:'opsz'_22]">
+            {category.name}
+          </h3>
+          <p className="text-[17px] leading-[1.65] text-cacau/80">
             {category.tagline}
           </p>
         </div>
@@ -65,14 +67,14 @@ export function ServiceCategoryCard({
             {category.procedures.map((proc) => (
               <li key={proc.name} className="py-4">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <span className="font-serif text-xl text-cacau">
+                  <span className="font-serif text-[1.25rem] font-medium text-cacau [font-variation-settings:'opsz'_18]">
                     {proc.name}
                   </span>
                   <span className="editorial-label text-[11px] text-taupe-escuro shrink-0">
                     {proc.duration}
                   </span>
                 </div>
-                <p className="mt-1.5 text-sm leading-relaxed text-taupe-escuro">
+                <p className="mt-1.5 text-[15px] leading-relaxed text-cacau/80">
                   {proc.description}
                 </p>
               </li>
