@@ -4,7 +4,6 @@ import { Footer } from "@/components/Footer";
 import { MobileFloatingCta } from "@/components/MobileFloatingCta";
 import { HeroStudio } from "@/components/studio/HeroStudio";
 import { ServiceList } from "@/components/studio/ServiceList";
-import { Gallery } from "@/components/studio/Gallery";
 import { AboutStudio } from "@/components/studio/AboutStudio";
 import { ProcessSection } from "@/components/studio/ProcessSection";
 import { Testimonials } from "@/components/studio/Testimonials";
@@ -65,7 +64,6 @@ export default function StudioPage() {
       <main id="conteudo-principal">
         <HeroStudio />
         <ServiceList />
-        <Gallery />
         <AboutStudio />
         <ProcessSection />
         <Testimonials />

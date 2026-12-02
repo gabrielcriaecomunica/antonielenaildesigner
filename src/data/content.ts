@@ -2,26 +2,12 @@ export interface ServiceProcedure {
   name: string;
   description: string;
   duration: string;
-  price: string;
 }
 
 export interface ServiceCategory {
-  number: string;
   name: string;
   tagline: string;
-  image: string;
-  imageAlt: string;
   procedures: ServiceProcedure[];
-}
-
-export type GalleryCategory = "Todos" | "Unhas" | "Sobrancelhas" | "Cílios";
-
-export interface GalleryItem {
-  id: string;
-  src: string;
-  alt: string;
-  caption: string;
-  category: Exclude<GalleryCategory, "Todos">;
 }
 
 export interface TestimonialItem {
@@ -131,213 +117,113 @@ export const STUDIO_CONTENT = {
     titlePrefix: "Tudo o que você precisa em um só ",
     titleItalic: "lugar",
     titleSuffix: ".",
-    supporting: "Escolha a categoria e conheça cada procedimento.",
+    supporting:
+      "Clique em uma categoria para visualizar todos os procedimentos e agendar.",
     ctaLabel: "AGENDAR ESTE SERVIÇO",
     categories: [
       {
-        number: "01",
         name: "Nail Design",
         tagline: "Unhas alinhadas, resistentes e com acabamento de vitrine.",
-        image: "/images/servico-alongamento.jpg",
-        imageAlt: "Unhas em gel com cutícula limpa e acabamento de vitrine",
         procedures: [
           {
             name: "Alongamento",
             description:
               "Extensão em gel com curvatura leve e espessura fina para o dia a dia.",
             duration: "2h30",
-            price: "a partir de R$ —",
           },
           {
             name: "Alinhamento de lâmina",
             description:
               "Nivelamento sobre a unha natural para corrigir ondulações e evitar quebras.",
             duration: "1h45",
-            price: "a partir de R$ —",
           },
           {
             name: "Esmaltação em gel",
             description:
               "Cutilagem detalhada e cor próxima à cutícula com brilho prolongado.",
             duration: "1h30",
-            price: "a partir de R$ —",
           },
           {
             name: "Manicure e pedicure em gel",
             description:
               "Preparo completo para mãos e pés com acabamento uniforme e duradouro.",
             duration: "2h30",
-            price: "a partir de R$ —",
           },
           {
             name: "Manicure e pedicure tradicional",
             description:
               "Limpeza cuidadosa, hidratação e esmaltação clássica de acabamento limpo.",
             duration: "1h30",
-            price: "a partir de R$ —",
           },
         ],
       },
       {
-        number: "02",
         name: "Sobrancelhas",
         tagline: "Design que respeita o formato do seu rosto.",
-        image: "/images/servico-sobrancelhas.jpg",
-        imageAlt: "Design de sobrancelhas e brow lamination em luz natural",
         procedures: [
           {
             name: "Design de sobrancelhas",
             description:
               "Mapeamento simétrico e remoção precisa respeitando o desenho natural.",
             duration: "45min",
-            price: "a partir de R$ —",
           },
           {
             name: "Design com henna",
             description:
               "Preenchimento suave de falhas com tonalidade natural e duração equilibrada.",
             duration: "1h",
-            price: "a partir de R$ —",
           },
           {
             name: "Design com tintura",
             description:
               "Coloração específica para realçar os fios claros sem marcar a pele.",
             duration: "50min",
-            price: "a partir de R$ —",
           },
           {
             name: "Brow Lamination",
             description:
               "Alinhamento direcionado dos fios para sobrancelhas cheias e definidas.",
             duration: "1h15",
-            price: "a partir de R$ —",
           },
         ],
       },
       {
-        number: "03",
         name: "Cílios",
         tagline: "Olhar marcante, do natural ao volume.",
-        image: "/images/servico-cilios-lash-lifting.jpg",
-        imageAlt: "Lash lifting e extensão de cílios com acabamento natural",
         procedures: [
           {
             name: "Lash Lifting",
             description:
               "Curvatura e coloração dos cílios naturais sem necessidade de manutenção.",
             duration: "1h15",
-            price: "a partir de R$ —",
           },
           {
             name: "Extensão de cílios",
             description:
               "Aplicação fio a fio ou volume leve desenhada conforme o formato dos olhos.",
             duration: "2h",
-            price: "a partir de R$ —",
           },
         ],
       },
       {
-        number: "04",
         name: "Depilação Facial",
         tagline: "Pele lisa com cera quente, mais confortável e precisa.",
-        image: "/images/servico-depilacao-facial.jpg",
-        imageAlt: "Depilação facial com cera quente e preparo cuidadoso da pele",
         procedures: [
           {
             name: "Depilação de buço com cera quente",
             description:
               "Aplicação pontual em temperatura confortável seguida de loção calmante.",
             duration: "20min",
-            price: "a partir de R$ —",
           },
           {
             name: "Depilação facial com cera quente",
             description:
               "Remoção uniforme de pelos faciais preservando a hidratação da pele.",
             duration: "40min",
-            price: "a partir de R$ —",
           },
         ],
       },
     ] satisfies ServiceCategory[],
-  },
-
-  results: {
-    eyebrow: "RESULTADOS",
-    titlePrefix: "Trabalhos que ",
-    titleItalic: "falam",
-    titleSuffix: " por si.",
-    supporting:
-      "Cada atendimento segue o mesmo cuidado de preparo, simetria e acabamento.",
-    cta: "Veja mais no Instagram @neli.naildesigner",
-    filters: ["Todos", "Unhas", "Sobrancelhas", "Cílios"] as GalleryCategory[],
-    items: [
-      {
-        id: "r1",
-        src: "/images/galeria-01-porcelana-leitoso.jpg",
-        alt: "Esmaltação em gel tom porcelana leitoso e cutícula limpa",
-        caption: "Esmaltação em gel · Tom porcelana",
-        category: "Unhas",
-      },
-      {
-        id: "r2",
-        src: "/images/galeria-02-alinhamento-natural.jpg",
-        alt: "Alinhamento de lâmina translúcido com brilho natural",
-        caption: "Alinhamento de lâmina natural",
-        category: "Unhas",
-      },
-      {
-        id: "r3",
-        src: "/images/galeria-sobrancelha-design.jpg",
-        alt: "Design de sobrancelhas com acabamento natural",
-        caption: "Design de sobrancelhas simétrico",
-        category: "Sobrancelhas",
-      },
-      {
-        id: "r4",
-        src: "/images/galeria-03-cacau-profundo.jpg",
-        alt: "Esmaltação em gel marrom cacau em formato quadrado",
-        caption: "Esmaltação em gel · Tom cacau",
-        category: "Unhas",
-      },
-      {
-        id: "r5",
-        src: "/images/galeria-cilios-lash-lifting.jpg",
-        alt: "Lash lifting com curvatura natural",
-        caption: "Lash Lifting · Curvatura natural",
-        category: "Cílios",
-      },
-      {
-        id: "r6",
-        src: "/images/galeria-04-vermelho-classico.jpg",
-        alt: "Unhas em gel vermelho clássico e cutilagem limpa",
-        caption: "Vermelho clássico · Cutilagem limpa",
-        category: "Unhas",
-      },
-      {
-        id: "r7",
-        src: "/images/galeria-sobrancelha-brow-lamination.jpg",
-        alt: "Brow lamination com fios alinhados",
-        caption: "Brow Lamination · Fios alinhados",
-        category: "Sobrancelhas",
-      },
-      {
-        id: "r8",
-        src: "/images/galeria-05-cacau-detalhe.jpg",
-        alt: "Detalhe de ponto de luz em esmaltação gel cacau",
-        caption: "Nivelamento e ponto de luz",
-        category: "Unhas",
-      },
-      {
-        id: "r9",
-        src: "/images/galeria-06-lavanda-suave.jpg",
-        alt: "Esmaltação em gel lavanda suave em formato quadrado",
-        caption: "Esmaltação em gel · Tom lavanda",
-        category: "Unhas",
-      },
-    ] satisfies GalleryItem[],
   },
 
   about: {

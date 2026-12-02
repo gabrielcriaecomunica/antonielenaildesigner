@@ -11,7 +11,7 @@ export function ServiceList() {
   return (
     <section
       id="servicos"
-      className="bg-porcelana section-spacing border-t border-areia scroll-mt-20"
+      className="bg-linho section-spacing scroll-mt-20"
     >
       <div className="site-container">
         <SectionHeader
@@ -23,11 +23,11 @@ export function ServiceList() {
           className="mb-14"
         />
 
-        {/* Grid 2x2 no desktop com peso idêntico para todas as 4 categorias */}
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+        {/* Cards clicáveis 2x2 no desktop, 1 por linha no mobile */}
+        <div className="grid grid-cols-1 items-start gap-6 md:grid-cols-2 md:gap-8">
           {services.categories.map((category) => (
             <ServiceCategoryCard
-              key={category.number}
+              key={category.name}
               category={category}
               ctaLabel={services.ctaLabel}
             />
